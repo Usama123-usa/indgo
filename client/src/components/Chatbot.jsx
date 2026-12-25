@@ -37,7 +37,7 @@ const Chatbot = () => {
             const conversationHistory = messages
                 .filter((item) => item.text && item.role !== 'system')
                 .slice(-8);
-            const response = await fetch('/chatbot/message', {
+            const response = await fetch('/chatbot/stream', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -47,15 +47,70 @@ const Chatbot = () => {
                     history: conversationHistory,
                 }),
             });
-            const data = await response.json();
 
-            setMessages((current) => [
-                ...current,
-                {
-                    role: 'bot',
-                    text: data.reply || 'Chatbot is temporarily unavailable. Please contact our team for more details.',
-                },
-            ]);
+            const isStream = (response.headers.get('content-type') || '').includes('text/event-stream');
+
+            if (!isStream || !response.body) {
+                const data = await response.json().catch(() => ({}));
+                setMessages((current) => [
+                    ...current,
+                    {
+                        role: 'bot',
+                        text: data.reply || 'Chatbot is temporarily unavailable. Please contact our team for more details.',
+                    },
+                ]);
+            } else {
+                // Show the answer word by word as it arrives instead of waiting for the whole reply.
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+                let reply = '';
+                let shown = false;
+
+                const handleEvent = (block) => {
+                    const line = block.split('\n').find((l) => l.startsWith('data:'));
+                    if (!line) return;
+                    let payload;
+                    try {
+                        payload = JSON.parse(line.slice(5).trim());
+                    } catch {
+                        return;
+                    }
+                    if (typeof payload.delta !== 'string') return;
+                    reply += payload.delta;
+                    if (!shown) {
+                        shown = true;
+                        setIsLoading(false);
+                        setMessages((current) => [...current, { role: 'bot', text: reply }]);
+                    } else {
+                        const snapshot = reply;
+                        setMessages((current) => {
+                            const copy = current.slice();
+                            copy[copy.length - 1] = { role: 'bot', text: snapshot };
+                            return copy;
+                        });
+                    }
+                    scrollToLatest();
+                };
+
+                for (;;) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    buffer += decoder.decode(value, { stream: true });
+                    let separator;
+                    while ((separator = buffer.indexOf('\n\n')) !== -1) {
+                        handleEvent(buffer.slice(0, separator));
+                        buffer = buffer.slice(separator + 2);
+                    }
+                }
+
+                if (!shown) {
+                    setMessages((current) => [
+                        ...current,
+                        { role: 'bot', text: 'Chatbot is temporarily unavailable. Please contact our team for more details.' },
+                    ]);
+                }
+            }
         } catch {
             setMessages((current) => [
                 ...current,

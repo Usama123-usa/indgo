@@ -14,22 +14,16 @@ const Marquee = () => {
                 <div className="flex overflow-hidden group">
                     <div className="flex space-x-12 animate-marquee whitespace-nowrap py-4">
                         {/* Repeat twice for seamless loop - copied from HTML structure which had duplicates manually or could map */}
-                        {[...Array(2)].map((_, i) => (
+                        {[...Array(4)].map((_, i) => (
                             <React.Fragment key={i}>
                                 <div className="flex items-center justify-center bg-indigo-50 w-48 h-24 rounded-lg border border-indigo-100 grayscale hover:grayscale-0 transition-all duration-300">
                                     <span className="text-2xl font-bold text-gray-800">HUAWEI</span>
-                                </div>
-                                <div className="flex items-center justify-center bg-indigo-50 w-56 h-24 rounded-lg border border-indigo-100 grayscale hover:grayscale-0 transition-all duration-300 px-3">
-                                    <span className="text-xl font-bold text-blue-600 text-center leading-tight">CAMEL ENERGY</span>
                                 </div>
                                 <div className="flex items-center justify-center bg-indigo-50 w-48 h-24 rounded-lg border border-indigo-100 grayscale hover:grayscale-0 transition-all duration-300">
                                     <span className="text-2xl font-bold text-[#ea0029]">JA SOLAR</span>
                                 </div>
                                 <div className="flex items-center justify-center bg-indigo-50 w-48 h-24 rounded-lg border border-indigo-100 grayscale hover:grayscale-0 transition-all duration-300">
                                     <span className="text-2xl font-bold text-[#00928f]">JINKO SOLAR</span>
-                                </div>
-                                <div className="flex items-center justify-center bg-indigo-50 w-48 h-24 rounded-lg border border-indigo-100 grayscale hover:grayscale-0 transition-all duration-300">
-                                    <span className="text-2xl font-bold text-[#005c65]">SUNGROW</span>
                                 </div>
                             </React.Fragment>
                         ))}

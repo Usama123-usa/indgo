@@ -1,13 +1,13 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
-import { generateChatbotReply } from './services/openaiChatbotService.js';
+import { generateChatbotReply, streamChatbotReply, FALLBACK_REPLY } from './services/openaiChatbotService.js';
 import { sendContactEmail } from './services/contactEmailService.js';
 import { loadServerEnv } from './services/envService.js';
 
 loadServerEnv();
 
 const app = express();
-const port = Number(process.env.PORT || 3001);
+const port = Number(process.env.API_PORT || 3001);
 
 app.use(express.json({ limit: '16kb' }));
 
@@ -53,6 +53,45 @@ app.post(
       return res.status(502).json({
         status: false,
         reply: 'Chatbot is temporarily unavailable. Please try again later or contact our team for more details.',
+      });
+    }
+  },
+);
+
+app.post(
+  '/chatbot/stream',
+  rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false }),
+  async (req, res) => {
+    let started = false;
+    const send = (payload) => res.write(`data: ${JSON.stringify(payload)}\n\n`);
+    const begin = () => {
+      if (started) return;
+      started = true;
+      res.status(200);
+      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-transform');
+      res.setHeader('X-Accel-Buffering', 'no');
+      res.flushHeaders?.();
+    };
+
+    try {
+      await streamChatbotReply(req.body?.message, req.body?.history, (delta) => {
+        begin();
+        send({ delta });
+      });
+      begin();
+      send({ done: true });
+      res.end();
+    } catch (error) {
+      console.error('OpenAI chatbot stream error:', error.message);
+      if (started) {
+        send({ done: true });
+        return res.end();
+      }
+      const status = error.code === 'EMPTY_MESSAGE' ? 400 : error.status === 429 ? 429 : 502;
+      return res.status(status).json({
+        status: false,
+        reply: error.code === 'EMPTY_MESSAGE' ? 'Please enter a message.' : FALLBACK_REPLY,
       });
     }
   },

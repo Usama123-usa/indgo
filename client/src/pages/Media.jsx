@@ -6,9 +6,9 @@ const Media = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
 
     const heroImages = [
-        "/images/HSP_3425.JPG",
-        "/images/HSP_3426.JPG",
-        "/images/HSP_3601.JPG"
+        "/images/HSP_3425.webp",
+        "/images/HSP_3426.webp",
+        "/images/HSP_3601.webp"
     ];
 
     useEffect(() => {
@@ -25,7 +25,7 @@ const Media = () => {
             category: 'Events',
             title: 'Ultra-Fast EV Charging Inauguration',
             description: 'Invitation for the grand opening ceremony of our ultra-fast EV charging station at M-2 Motorway.',
-            src: '/images/2.jpeg',
+            src: '/images/2.webp',
             location: 'M-2 Motorway Sial West'
         },
         {
@@ -34,7 +34,7 @@ const Media = () => {
             category: 'Events',
             title: 'Clean Energy Mobility Milestone',
             description: 'Join us for a milestone event for sustainable and clean energy mobility in Pakistan.',
-            src: '/images/5.jpeg',
+            src: '/images/5.webp',
             location: 'M-2 Motorway'
         },
         {
@@ -43,7 +43,7 @@ const Media = () => {
             category: 'Events',
             title: 'Sustainable Future Celebration',
             description: 'Experience the future of EV charging with our Huawei collaboration.',
-            src: '/images/6.jpeg',
+            src: '/images/6.webp',
             location: 'M-2 Motorway'
         },
         {
@@ -52,7 +52,7 @@ const Media = () => {
             category: 'Infrastructure',
             title: 'BESS Power Control Center',
             description: 'A look at the robust high-voltage power control infrastructure of our Battery Energy Storage System (BESS).',
-            src: '/images/HSP_3425.JPG',
+            src: '/images/HSP_3425.webp',
             location: ''
         },
         {
@@ -61,7 +61,7 @@ const Media = () => {
             category: 'Infrastructure',
             title: 'Huawei BESS Inverter Array',
             description: 'State-of-the-art Huawei smart string inverters specifically designed for our Battery Energy Storage System efficiency.',
-            src: '/images/HSP_3426.JPG',
+            src: '/images/HSP_3426.webp',
             location: ''
         },
         {
@@ -70,7 +70,7 @@ const Media = () => {
             category: 'Infrastructure',
             title: 'BESS Solar Integration Assembly',
             description: 'View of the solar inverter assembly integrated with our Battery Energy Storage System for optimized power management.',
-            src: '/images/HSP_3427.JPG',
+            src: '/images/HSP_3427.webp',
             location: ''
         },
         {
@@ -79,7 +79,7 @@ const Media = () => {
             category: 'Infrastructure',
             title: 'High-Voltage Distribution',
             description: 'Internal view of the distribution cabinets for the EV power station.',
-            src: '/images/HSP_3428.JPG',
+            src: '/images/HSP_3428.webp',
             location: ''
         },
         {
@@ -88,7 +88,7 @@ const Media = () => {
             category: 'Infrastructure',
             title: 'Primary Power Bus',
             description: 'Secure power distribution hub for industrial-scale charging networks.',
-            src: '/images/HSP_3429.JPG',
+            src: '/images/HSP_3429.webp',
             location: ''
         },
         {
@@ -97,7 +97,7 @@ const Media = () => {
             category: 'Infrastructure',
             title: 'Presidential Site Inspection',
             description: 'The President visited our ultra-fast charging facility, recognizing it as a key milestone for sustainable mobility. We invite everyone to come and witness the future of green energy.',
-            src: '/images/HSP_3601.JPG',
+            src: '/images/HSP_3601.webp',
             location: ''
         }
     ];

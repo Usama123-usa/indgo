@@ -6,24 +6,26 @@ const sliderData = [
         badge: "Live: Pakistan's Fastest Charging Network",
         h1: "Electrifying <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-accent to-emerald-200'>Pakistan's</span> <br/> Future Journey.",
         p: "From Karachi to Khyber, INDIGOST is building the backbone of sustainable transportation. World-class EV charging & smart solar solutions tailored for the nation.",
-        bg: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=2072&auto=format&fit=crop"
+        bg: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=60&w=1400&auto=format&fit=crop"
     },
     {
         badge: "Solar: High-Efficiency Energy Solutions",
         h1: "Harnessing <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-accent to-emerald-200'>Solar Power</span> <br/> for Tomorrow.",
         p: "Maximize your energy independence with INDIGOST's premium solar EPC services for industries, businesses, and modern homes.",
-        bg: "https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2072&auto=format&fit=crop"
+        bg: "https://images.unsplash.com/photo-1509391366360-2e959784a276?q=60&w=1400&auto=format&fit=crop"
     },
     {
         badge: "BESS: Smart Energy Storage Systems",
         h1: "Unlocking <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-accent to-emerald-200'>Power Backup</span> <br/> with BESS.",
         p: "Advanced Battery Energy Storage Systems (BESS) designed to provide seamless backup and grid stability for mission-critical operations.",
-        bg: "https://images.unsplash.com/photo-1594818379496-da1e345b0ded?q=80&w=2070&auto=format&fit=crop"
+        bg: "https://images.unsplash.com/photo-1594818379496-da1e345b0ded?q=60&w=1400&auto=format&fit=crop"
     }
 ];
 
 const Hero = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
+    // Only fetch a slide's image once it is about to be shown, so the first one loads fast.
+    const [seen, setSeen] = useState(() => new Set([0]));
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -31,6 +33,16 @@ const Hero = () => {
         }, 5000);
         return () => clearInterval(interval);
     }, []);
+
+    useEffect(() => {
+        const next = (currentSlide + 1) % sliderData.length;
+        setSeen((prev) => (prev.has(currentSlide) ? prev : new Set([...prev, currentSlide])));
+        // warm up the next slide a little later so it never competes with the first paint
+        const t = setTimeout(() => {
+            setSeen((prev) => (prev.has(next) ? prev : new Set([...prev, next])));
+        }, 2000);
+        return () => clearTimeout(t);
+    }, [currentSlide]);
 
     const slide = sliderData[currentSlide];
 
@@ -43,7 +55,7 @@ const Hero = () => {
                         role="img"
                         aria-label={data.badge}
                         className={`slide-fade ${index === currentSlide ? 'opacity-100' : 'opacity-0'}`}
-                        style={{ backgroundImage: `url('${data.bg}')` }}
+                        style={seen.has(index) ? { backgroundImage: `url('${data.bg}')` } : undefined}
                     ></div>
                 ))}
             </div>

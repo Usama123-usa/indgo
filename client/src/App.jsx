@@ -1,18 +1,18 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Chatbot from './components/Chatbot';
+const Chatbot = lazy(() => import('./components/Chatbot'));
 import Home from './pages/Home';
-import About from './pages/About';
-import Services from './pages/Services';
-import Products from './pages/Products';
-import Projects from './pages/Projects';
-import Media from './pages/Media';
-import Contact from './pages/Contact';
-import FindStation from './pages/FindStation';
-import Privacy from './pages/Privacy';
-import Terms from './pages/Terms';
+const About = lazy(() => import('./pages/About'));
+const Services = lazy(() => import('./pages/Services'));
+const Products = lazy(() => import('./pages/Products'));
+const Projects = lazy(() => import('./pages/Projects'));
+const Media = lazy(() => import('./pages/Media'));
+const Contact = lazy(() => import('./pages/Contact'));
+const FindStation = lazy(() => import('./pages/FindStation'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
 import { useEffect } from 'react';
 
 // Scroll to top on route change
@@ -33,6 +33,7 @@ function App() {
       <div className="bg-background-light font-body text-text-dark overflow-x-hidden">
         <Navbar />
         <main className="relative w-full min-h-screen flex flex-col pt-24">
+          <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/index.html" element={<Home />} /> {/* Handle legacy ink */}
@@ -49,8 +50,11 @@ function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
           </Routes>
+          </Suspense>
         </main>
-        <Chatbot />
+        <Suspense fallback={null}>
+          <Chatbot />
+        </Suspense>
         <Footer />
       </div>
     </Router>

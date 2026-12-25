@@ -5,6 +5,9 @@ import Marquee from '../components/Marquee';
 import ServiceSections from '../components/ServiceSections';
 import Features from '../components/Features';
 import Vision from '../components/Vision';
+import ServicesShowcase from '../components/ServicesShowcase';
+import DifferenceRow from '../components/DifferenceRow';
+import ProjectShowcase from '../components/ProjectShowcase';
 
 const Home = () => {
     const organizationSchema = {
@@ -55,6 +58,9 @@ const Home = () => {
             <Marquee />
             <ServiceSections />
             <Features />
+            <ServicesShowcase />
+            <DifferenceRow />
+            <ProjectShowcase />
             <Vision />
         </>
     );

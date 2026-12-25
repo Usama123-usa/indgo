@@ -267,33 +267,55 @@ function getResponseText(data) {
   return text || '';
 }
 
-const OPENAI_REQUEST_TIMEOUT_MS = 15000;
+const OPENAI_REQUEST_TIMEOUT_MS = 20000;
+const OPENAI_MAX_OUTPUT_TOKENS = 400;
+// Same key for every request lets OpenAI reuse the cached (static) start of the prompt.
+const PROMPT_CACHE_KEY = 'indigost-chatbot-v1';
 
-async function askOpenAI(apiKey, model, systemInstruction, cleanMessage, history = [], retry = false) {
+function buildModelInput(history, cleanMessage) {
   const conversationText = buildConversationText(history, cleanMessage);
-  const input = retry
-    ? `The previous answer was cut off or malformed. Answer the latest customer question again, keeping the same required format and the same level of brevity, but make sure it ends as a complete thought.\n\nConversation:\n${conversationText}`
-    : `Conversation:\n${conversationText}\n\nAnswer the latest customer message. Use the previous messages to understand words like "it", "that", "more", or "guide me".`;
+  return `Conversation:\n${conversationText}\n\nAnswer the latest customer message. Use the previous messages to understand words like "it", "that", "more", or "guide me".`;
+}
 
+function buildRequestBody(model, systemInstruction, input, stream) {
+  return {
+    model,
+    instructions: systemInstruction,
+    input,
+    temperature: 0.2,
+    max_output_tokens: OPENAI_MAX_OUTPUT_TOKENS,
+    prompt_cache_key: PROMPT_CACHE_KEY,
+    store: false,
+    ...(stream ? { stream: true } : {}),
+  };
+}
+
+// If the model hit the token cap mid-sentence, drop the dangling fragment instead of re-asking.
+function tidyTruncated(text) {
+  const lastBoundary = Math.max(text.lastIndexOf('. '), text.lastIndexOf('.\n'), text.lastIndexOf('!'), text.lastIndexOf('?'), text.lastIndexOf('\n'));
+  return lastBoundary > text.length * 0.5 ? text.slice(0, lastBoundary + 1).trim() : text;
+}
+
+async function throwOpenAIError(response) {
+  const data = await response.json().catch(() => ({}));
+  const error = new Error(data.error?.message || `OpenAI API request failed with status ${response.status}.`);
+  error.status = response.status;
+  error.code = data.error?.code || data.error?.type || 'OPENAI_API_ERROR';
+  throw error;
+}
+
+async function askOpenAI(apiKey, model, systemInstruction, cleanMessage, history = []) {
+  const input = buildModelInput(history, cleanMessage);
   const timeoutController = new AbortController();
   const timeoutId = setTimeout(() => timeoutController.abort(), OPENAI_REQUEST_TIMEOUT_MS);
+  const startedAt = Date.now();
 
   let response;
   try {
     response = await fetch(OPENAI_API_URL, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        instructions: systemInstruction,
-        input,
-        temperature: 0.2,
-        top_p: 0.9,
-        max_output_tokens: 220,
-      }),
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(buildRequestBody(model, systemInstruction, input, false)),
       signal: timeoutController.signal,
     });
   } catch (error) {
@@ -308,44 +330,39 @@ async function askOpenAI(apiKey, model, systemInstruction, cleanMessage, history
     clearTimeout(timeoutId);
   }
 
-  const data = await response.json().catch(() => ({}));
-
   if (!response.ok) {
-    const error = new Error(data.error?.message || `OpenAI API request failed with status ${response.status}.`);
-    error.status = response.status;
-    error.code = data.error?.code || data.error?.type || 'OPENAI_API_ERROR';
-    throw error;
+    await throwOpenAIError(response);
   }
 
-  return getResponseText(data);
+  const data = await response.json().catch(() => ({}));
+  console.log(`[timing] openai ${model}: ${Date.now() - startedAt}ms, in=${data.usage?.input_tokens} cached=${data.usage?.input_tokens_details?.cached_tokens} out=${data.usage?.output_tokens}`);
+
+  const text = getResponseText(data);
+  return data.status === 'incomplete' ? tidyTruncated(text) : text;
 }
 
+// One call per model. Only transient errors (rate limit / 5xx) are retried, once, with no long pause.
 async function askCompleteOpenAI(apiKey, systemInstruction, cleanMessage, history = []) {
-  let lastReply = '';
   let lastError = null;
 
   for (const modelName of getModelNames()) {
-    for (const retryIncomplete of [false, true]) {
+    for (const attempt of [0, 1]) {
       try {
-        const reply = await askOpenAI(apiKey, modelName, systemInstruction, cleanMessage, history, retryIncomplete);
-        lastReply = reply;
-        if (!looksIncomplete(reply)) {
+        const reply = await askOpenAI(apiKey, modelName, systemInstruction, cleanMessage, history);
+        if (reply) {
           return reply;
         }
+        break;
       } catch (error) {
         lastError = error;
         if (![408, 409, 429, 500, 502, 503, 504].includes(error.status)) {
           throw error;
         }
-        if (!retryIncomplete) {
-          await delay(700);
+        if (attempt === 0) {
+          await delay(300);
         }
       }
     }
-  }
-
-  if (lastReply && !looksIncomplete(lastReply)) {
-    return lastReply;
   }
 
   if (lastError) {
@@ -355,7 +372,7 @@ async function askCompleteOpenAI(apiKey, systemInstruction, cleanMessage, histor
   return FALLBACK_REPLY;
 }
 
-export async function generateChatbotReply(message, history = []) {
+async function prepareTurn(message, history = []) {
   const cleanMessage = String(message || '').trim();
 
   console.log(`\n[DEBUG] === New Turn ===`);
@@ -367,6 +384,7 @@ export async function generateChatbotReply(message, history = []) {
     throw error;
   }
 
+  const turnStartedAt = Date.now();
   const conversationText = buildConversationText(history, cleanMessage);
   const retrievalQuery = `${cleanMessage}\n${cleanMessage}\n${cleanMessage}\n${conversationText}`;
   
@@ -377,9 +395,10 @@ export async function generateChatbotReply(message, history = []) {
     loadKnowledgeSource('company document', getCompanyDocumentText),
     loadKnowledgeSource('website content', getWebsiteContentText),
   ]);
-  const projectResults = searchProjectRecords(projectIndex.records, retrievalQuery, 30);
+  const projectResults = searchProjectRecords(projectIndex.records, retrievalQuery, 12);
   const deterministicProjectAnswer = answerProjectQuestion(projectIndex.records, cleanMessage);
 
+  console.log(`[timing] retrieval: ${Date.now() - turnStartedAt}ms`);
   const apiKey = getApiKey();
   if (!apiKey) {
     const error = new Error('OpenAI API key is missing.');
@@ -491,11 +510,16 @@ If a question is unrelated to Indigost Engineering's business (general knowledge
 <!-- Insert retrieved/relevant company data here at runtime. Verify this section is actually populated with real text before the prompt is sent — an empty or unsubstituted placeholder here is the most common cause of incomplete or hallucinated answers. -->
 ${relevantCompanyInformation}`;
 
+  console.log(`[DEBUG] Final Context string length: ${relevantCompanyInformation.length}`);
+  return { cleanMessage, apiKey, systemInstruction, relevantCompanyInformation, turnStartedAt };
+}
+
+export async function generateChatbotReply(message, history = []) {
+  const { cleanMessage, apiKey, systemInstruction, relevantCompanyInformation, turnStartedAt } = await prepareTurn(message, history);
+
   try {
-    console.log(`[DEBUG] Final Context string length: ${relevantCompanyInformation.length}`);
-    console.log(`[DEBUG] Calling OpenAI API...`);
     const reply = await askCompleteOpenAI(apiKey, systemInstruction, cleanMessage, history);
-    console.log(`[DEBUG] Raw OpenAI Reply: "${reply}"`);
+    console.log(`[timing] total turn: ${Date.now() - turnStartedAt}ms`);
     return reply || FALLBACK_REPLY;
   } catch (error) {
     console.error('[chatbot:openai] Generation failed after retrieval.', {
@@ -510,6 +534,100 @@ ${relevantCompanyInformation}`;
 
     throw error;
   }
+}
+
+/**
+ * Streaming version: calls onDelta(text) as soon as each piece arrives and resolves with the full reply.
+ * Errors thrown before the first piece is delivered can be handled like the normal endpoint;
+ * if the stream breaks after it started, the partial reply is returned.
+ */
+export async function streamChatbotReply(message, history = [], onDelta = () => {}) {
+  const { cleanMessage, apiKey, systemInstruction, turnStartedAt } = await prepareTurn(message, history);
+  const input = buildModelInput(history, cleanMessage);
+  const model = getModelName();
+
+  const controller = new AbortController();
+  let timeoutId = setTimeout(() => controller.abort(), OPENAI_REQUEST_TIMEOUT_MS);
+
+  let response;
+  try {
+    response = await fetch(OPENAI_API_URL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(buildRequestBody(model, systemInstruction, input, true)),
+      signal: controller.signal,
+    });
+  } catch (error) {
+    clearTimeout(timeoutId);
+    if (error.name === 'AbortError') {
+      const timeoutError = new Error(`OpenAI API request timed out after ${OPENAI_REQUEST_TIMEOUT_MS}ms.`);
+      timeoutError.status = 504;
+      timeoutError.code = 'OPENAI_TIMEOUT';
+      throw timeoutError;
+    }
+    throw error;
+  }
+
+  if (!response.ok) {
+    clearTimeout(timeoutId);
+    await throwOpenAIError(response);
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let full = '';
+  let firstDeltaAt = 0;
+
+  const handleEvent = (block) => {
+    const dataLine = block.split('\n').find((line) => line.startsWith('data:'));
+    if (!dataLine) return;
+    let event;
+    try {
+      event = JSON.parse(dataLine.slice(5).trim());
+    } catch {
+      return;
+    }
+    if (event.type === 'response.output_text.delta' && typeof event.delta === 'string') {
+      if (!firstDeltaAt) firstDeltaAt = Date.now();
+      full += event.delta;
+      onDelta(event.delta);
+    } else if (event.type === 'response.completed') {
+      const usage = event.response?.usage;
+      console.log(`[timing] stream first-token: ${firstDeltaAt ? firstDeltaAt - turnStartedAt : '-'}ms, in=${usage?.input_tokens} cached=${usage?.input_tokens_details?.cached_tokens} out=${usage?.output_tokens}`);
+    } else if (event.type === 'response.failed' || event.type === 'error') {
+      const error = new Error(event.response?.error?.message || event.message || 'OpenAI stream failed.');
+      error.code = 'OPENAI_STREAM_ERROR';
+      throw error;
+    }
+  };
+
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      // Reset the stall timer every time data arrives.
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => controller.abort(), OPENAI_REQUEST_TIMEOUT_MS);
+      buffer += decoder.decode(value, { stream: true });
+      let separator;
+      while ((separator = buffer.indexOf('\n\n')) !== -1) {
+        handleEvent(buffer.slice(0, separator));
+        buffer = buffer.slice(separator + 2);
+      }
+    }
+    if (buffer.trim()) handleEvent(buffer);
+  } catch (error) {
+    if (!full) {
+      throw error;
+    }
+    console.error('[chatbot:openai] Stream interrupted after partial reply.', error.message);
+  } finally {
+    clearTimeout(timeoutId);
+  }
+
+  console.log(`[timing] total turn: ${Date.now() - turnStartedAt}ms`);
+  return full.trim();
 }
 
 export { FALLBACK_REPLY };

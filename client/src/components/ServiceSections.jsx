@@ -16,7 +16,7 @@ const sections = [
             { icon: 'electric_car', text: 'Compatible with all EV standards' },
         ],
         cta: { label: 'Find a Station', to: '/find-station' },
-        image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=700&q=70&auto=format&fit=crop',
         imageAlt: 'Electric vehicle charging at an ultra-fast charging station',
         imageRight: true,
         accentColor: 'from-primary to-primary-light',
@@ -36,7 +36,7 @@ const sections = [
             { icon: 'verified', text: 'UNICEF-certified project execution' },
         ],
         cta: { label: 'View Projects', to: '/projects' },
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDvTSJ1tByJQw4SIH1PvrYCQmQiHBIiABento7R2jGpHob8N4DrrRC1sdpGt4XpDzox62AUFwCSOMp4FgJdY7OzecaWt6cZU7QQZJVveuoYqX_zX1Mns8GEU_N3J6Yn6RbBUG3FkAxYDp-7HnoZmrfbGxRbT7PTemuAGAxZJDz5f-XLWCnOQxwQCVKnjS6zom64_IHM0qYRlawkPLBa8lppD9sEP49A22TLrqlxaoNNS5BquG_Cb-Z62CsJjJvCEMyySBCdEUEGwOQ',
+        image: '/images/bess-storage.webp',
         imageAlt: 'Large-scale battery energy storage system installation',
         imageRight: false,
         accentColor: 'from-accent to-green-400',
@@ -56,7 +56,7 @@ const sections = [
             { icon: 'build', text: 'Operation & maintenance contracts' },
         ],
         cta: { label: 'Our Services', to: '/services' },
-        image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700&q=70&auto=format&fit=crop',
         imageAlt: 'Industrial solar panel array generating clean energy',
         imageRight: true,
         accentColor: 'from-amber-400 to-yellow-300',
@@ -68,7 +68,7 @@ const ServiceSections = () => {
     return (
         <div className="bg-background-light">
             {sections.map((section, idx) => (
-                <section key={idx} className="py-20 relative overflow-hidden">
+                <section key={idx} className="py-12 lg:py-20 relative overflow-hidden">
                     {/* Subtle background blob */}
                     <div
                         className={`absolute ${section.imageRight ? 'right-0' : 'left-0'} top-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full blur-[120px] opacity-10 bg-gradient-to-br ${section.accentColor} pointer-events-none`}
@@ -116,7 +116,7 @@ const ServiceSections = () => {
                             </div>
 
                             {/* Image */}
-                            <div className="w-full lg:w-1/2 min-h-[480px]">
+                            <div className="w-full lg:w-1/2 h-72 sm:h-96 lg:h-auto lg:min-h-[480px]">
                                 <div className="relative h-full">
                                     <div className={`absolute inset-0 bg-gradient-to-tr ${section.accentColor} rounded-3xl blur-2xl opacity-20 transform ${section.imageRight ? 'rotate-3' : '-rotate-3'}`} />
                                     <img
@@ -144,7 +144,7 @@ const ServiceSections = () => {
 
                     {/* Dividerskip on last section */}
                     {idx < sections.length - 1 && (
-                        <div className="max-w-7xl mx-auto px-6 lg:px-8 mt-20">
+                        <div className="max-w-7xl mx-auto px-6 lg:px-8 mt-12 lg:mt-20">
                             <div className="border-b border-indigo-100" />
                         </div>
                     )}

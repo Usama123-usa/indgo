@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import projectUthalDho from '../assets/project_uthal_dho.png';
+import projectUthalDho from '../assets/project_uthal_dho.webp';
 
 const Projects = () => {
     const [filter, setFilter] = useState('All Projects');
