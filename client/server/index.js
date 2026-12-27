@@ -1,7 +1,7 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { generateChatbotReply, streamChatbotReply, FALLBACK_REPLY } from './services/openaiChatbotService.js';
-import { sendContactEmail } from './services/contactEmailService.js';
+import { queueContactEmail } from './services/contactEmailService.js';
 import { loadServerEnv } from './services/envService.js';
 
 loadServerEnv();
@@ -102,7 +102,7 @@ app.post(
   rateLimit({ windowMs: 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false }),
   async (req, res) => {
     try {
-      await sendContactEmail(req.body || {});
+      queueContactEmail(req.body || {});
       res.json({ status: true });
     } catch (error) {
       if (error.code === 'MISSING_FIELDS') {

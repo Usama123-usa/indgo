@@ -1,4 +1,5 @@
-import { sendContactEmail } from '../../client/server/services/contactEmailService.js';
+import { waitUntil } from '@vercel/functions';
+import { queueContactEmail } from '../../client/server/services/contactEmailService.js';
 import { loadServerEnv } from '../../client/server/services/envService.js';
 
 loadServerEnv();
@@ -16,7 +17,9 @@ export default async function handler(req, res) {
   }
 
   try {
-    await sendContactEmail(req.body || {});
+    // Reply immediately; waitUntil keeps the function alive until the emails are actually sent.
+    const { delivery } = queueContactEmail(req.body || {});
+    waitUntil(delivery);
     return sendJson(res, 200, { status: true });
   } catch (error) {
     if (error.code === 'MISSING_FIELDS') {
