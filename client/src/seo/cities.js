@@ -161,6 +161,11 @@ export const CITIES = [
 
 export const getCity = (slug) => CITIES.find((c) => c.slug === slug);
 
+export const BESS_FAQ = {
+    q: 'What is BESS and why add it to solar?',
+    a: 'BESS (battery energy storage system) stores solar power for use at night, during load-shedding and at peak tariff hours. INDIGOST designs solar + BESS systems using Huawei LUNA2000 batteries, for example 107kWh of storage with a 100kWp plant for UNICEF at DHQ Dera Murad.',
+};
+
 export const HOME_FAQS = [
     {
         q: 'What does INDIGOST Group do?',
@@ -174,6 +179,7 @@ export const HOME_FAQS = [
         q: 'Where are INDIGOST EV fast chargers located?',
         a: 'INDIGOST operates 240kW DC ultra-fast EV chargers on the M-2 Motorway at the Sial, Kallar Kahar and Chakri service areas, on the Lahore–Islamabad route.',
     },
+    BESS_FAQ,
     {
         q: 'Does INDIGOST install battery storage with solar?',
         a: 'Yes. INDIGOST integrates Huawei battery energy storage systems with solar PV, for example a 100kWp solar plant with 107kWh of storage for UNICEF at DHQ Dera Murad, Nasirabad.',

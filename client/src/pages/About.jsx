@@ -8,7 +8,7 @@ const About = () => {
         <div className="bg-background-light font-display text-text-main antialiased overflow-x-hidden selection:bg-secondary selection:text-white">
             <Seo
                 title="About INDIGOST | Solar, BESS & EV Charging Experts Pakistan"
-                description="Established in 2015, INDIGOST Group is a Pakistani EPC company for solar energy, battery storage and EV charging, with offices in Islamabad, Lahore and Bahawalpur."
+                description="Established in 2015, INDIGOST Group is a Pakistani EPC company for solar energy, BESS (battery energy storage) and EV charging, with offices in Islamabad, Lahore and Bahawalpur."
                 path="/about"
                 schema={[webPageSchema({ name: 'About INDIGOST Group', description: 'About INDIGOST Group', path: '/about' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])]}
             />
@@ -25,7 +25,7 @@ const About = () => {
                             Lighting the Path to a <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-green-300">Sustainable</span> Future
                         </h1>
                         <h2 className="text-indigo-800 text-lg md:text-xl font-normal max-w-2xl mx-auto">
-                            Indigost Engineering is your partner in renewable transformation, delivering professional, reliable, and sustainable energy solutions.
+                            Indigost Engineering is your partner in renewable transformation, delivering professional, reliable EV charging, solar and BESS (battery energy storage) solutions.
                         </h2>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
                             <Link to="/projects" className="bg-primary hover:bg-primary-hover text-white px-8 py-3 rounded-lg font-bold transition-all shadow-xl shadow-primary/40 flex items-center justify-center">Our Local Impact</Link>

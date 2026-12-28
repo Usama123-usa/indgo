@@ -108,8 +108,8 @@ const Media = () => {
     return (
         <div className="bg-background-light text-text-main font-display overflow-x-hidden selection:bg-accent selection:text-white dark:bg-background-dark dark:text-white">
             <Seo
-                title="Media & News | INDIGOST Group Green Energy Updates"
-                description="Photos and news from INDIGOST Group: EV charging inaugurations, site inspections and infrastructure milestones in Pakistan."
+                title="Media & News | INDIGOST EV, Solar & BESS Updates"
+                description="Photos and news from INDIGOST Group: EV charging inaugurations, solar and BESS site inspections and infrastructure milestones in Pakistan."
                 path="/media"
                 schema={[webPageSchema({ name: 'Media and news', description: 'INDIGOST media and news', path: '/media' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Media', path: '/media' }])]}
             />

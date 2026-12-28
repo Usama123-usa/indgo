@@ -425,7 +425,7 @@ const Projects = () => {
         <div className="bg-background-light text-text-main font-display overflow-x-hidden selection:bg-secondary/30">
             <Seo
                 title="Solar, BESS & EV Projects in Pakistan | INDIGOST"
-                description="A 2.3MWp UNICEF solar and battery programme, 2MW PAF plant, industrial solar and three operational M-2 EV hubs, from Karachi to Islamabad."
+                description="A 2.3MWp UNICEF solar + 2MWh BESS programme, 2MW PAF solar plant, industrial solar and three operational M-2 EV hubs, from Karachi to Islamabad."
                 path="/projects"
                 schema={[webPageSchema({ name: 'INDIGOST projects', description: 'Solar, BESS and EV charging projects in Pakistan', path: '/projects' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }]), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'INDIGOST solar, BESS and EV charging projects in Pakistan', numberOfItems: projects.length, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, description: p.location + ' (' + p.date + ')' })) }]}
             />

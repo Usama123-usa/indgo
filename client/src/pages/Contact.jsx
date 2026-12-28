@@ -37,8 +37,8 @@ const Contact = () => {
     return (
         <div className="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-text-main overflow-x-hidden relative">
             <Seo
-                title="Contact INDIGOST | Offices in Lahore, Islamabad & Bahawalpur"
-                description="Request a solar, BESS or EV charging quote. Call or WhatsApp +92 300 9358751. Offices in Islamabad, Lahore and Bahawalpur."
+                title="Contact INDIGOST | Solar, BESS & EV Quotes in Pakistan"
+                description="Request a solar, BESS (battery storage) or EV charging quote. Call or WhatsApp +92 300 9358751. Offices in Islamabad, Lahore and Bahawalpur."
                 path="/contact"
                 schema={[organizationSchema(), { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact INDIGOST Group', url: url('/contact'), inLanguage: 'en-PK' }, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])]}
             />
@@ -56,7 +56,7 @@ const Contact = () => {
                                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-600 to-secondary">INDIGOST</span>
                                 </h1>
                                 <p className="text-indigo-800/80 dark:text-indigo-200 text-lg md:text-xl max-w-lg leading-relaxed">
-                                    Fueling Pakistan's green revolution. Reach out for EV Charging Stations, Solar Solutions, or Commercial Partnerships.
+                                    Fueling Pakistan's green revolution. Reach out for EV Charging Stations, Solar & BESS Solutions, or Commercial Partnerships.
                                 </p>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

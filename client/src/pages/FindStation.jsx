@@ -50,7 +50,7 @@ const FindStation = () => {
         <div className="bg-background-light min-h-screen">
             <Seo
                 title="EV Charging Stations on M-2 Motorway | 240kW Fast Chargers"
-                description="Find INDIGOST 240kW DC ultra-fast EV chargers on the M-2 Motorway at Sial, Kallar Kahar and Chakri service areas, between Lahore and Islamabad."
+                description="Find INDIGOST 240kW DC ultra-fast EV chargers on the M-2 Motorway at Sial, Kallar Kahar and Chakri service areas, between Lahore and Islamabad. Part of INDIGOST's EV, solar and BESS solutions."
                 path="/find-station"
                 schema={[webPageSchema({ name: 'EV charging stations on the M-2 Motorway', description: 'INDIGOST 240kW DC fast chargers on the M-2 Motorway', path: '/find-station' }), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'INDIGOST EV charging stations, M-2 Motorway', url: url('/find-station'), itemListElement: [['Sial Service Area', 32.0645, 73.1687], ['Kallar Kahar Service Area', 32.7719, 72.7144], ['Chakri Service Area', 33.2458, 72.7844]].map(([n, lat, lng], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ElectricVehicleChargingStation', name: 'INDIGOST EV Charging, ' + n + ', M-2 Motorway', description: '240kW DC fast charger at the ' + n + ' on the M-2 Motorway (operational)', url: url('/find-station'), brand: { '@type': 'Brand', name: 'INDIGOST' }, geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng }, address: { '@type': 'PostalAddress', streetAddress: n + ', M-2 Motorway', addressRegion: 'Punjab', addressCountry: 'PK' } } })) }, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Find a station', path: '/find-station' }])]}
             />
@@ -61,7 +61,7 @@ const FindStation = () => {
                     <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">Find a Charging Station</h1>
                     <p className="text-indigo-100 text-lg max-w-2xl">
                         Locate INDIGOST high-speed chargers along the M-2 Motorway.
-                        Powering your journey from Lahore to Islamabad with 240kW ultra-fast charging.
+                        Powering your journey from Lahore to Islamabad with 240kW ultra-fast charging. INDIGOST also builds solar and BESS systems for businesses.
                     </p>
                 </div>
             </section>

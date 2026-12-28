@@ -8,7 +8,7 @@ const Services = () => {
         <div className="bg-background-light font-display text-text-main antialiased overflow-x-hidden relative">
             <Seo
                 title="Solar, BESS & EV Charging Services in Pakistan | INDIGOST"
-                description="EV charging installation, industrial solar EPC, battery storage (BESS) and 24/7 maintenance across Pakistan, from Karachi to Islamabad."
+                description="EV charging installation, industrial solar EPC, BESS (battery energy storage) and 24/7 maintenance across Pakistan, from Karachi to Islamabad."
                 path="/services"
                 schema={[serviceSchema({ name: 'Solar EPC, BESS and EV charging services', description: 'EV charging installation, industrial solar EPC, battery storage and maintenance across Pakistan', path: '/services' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])]}
             />
@@ -30,7 +30,7 @@ const Services = () => {
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-light to-secondary">Green Revolution</span>
                             </h1>
                             <p className="text-gray-800 text-lg leading-relaxed max-w-lg">
-                                Cutting-edge Electric Vehicle charging networks and Solar Energy infrastructure. We are building the sustainable backbone of Pakistan's future.
+                                Cutting-edge Electric Vehicle charging networks, Solar Energy and BESS (battery energy storage) infrastructure. We are building the sustainable backbone of Pakistan's future.
                             </p>
                             <div className="flex flex-wrap gap-4 pt-4">
                                 <button onClick={() => document.getElementById('services').scrollIntoView({ behavior: 'smooth' })} className="bg-secondary hover:bg-secondary-bright text-white text-base font-bold py-3 px-8 rounded-lg transition-all shadow-lg hover:shadow-xl flex items-center gap-2">

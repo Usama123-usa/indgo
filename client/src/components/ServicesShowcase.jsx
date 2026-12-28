@@ -9,8 +9,8 @@ const services = [
         to: '/find-station',
     },
     {
-        title: 'Industrial & Residential Solar',
-        text: 'Full EPC from rooftop systems to multi-megawatt PV plants with net metering support.',
+        title: 'Industrial & Residential Solar + BESS',
+        text: 'Full EPC from rooftop systems to multi-megawatt PV plants, paired with BESS battery storage, with net metering support.',
         image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&q=80',
         to: '/services',
     },

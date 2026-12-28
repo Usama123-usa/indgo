@@ -23,7 +23,10 @@ const CityPage = ({ slug: slugProp }) => {
 
     const path = `/solar-company-${city.slug}`;
     const title = `Solar, BESS & EV Charging in ${city.name} | INDIGOST Group`;
-    const description = `INDIGOST Group designs and builds solar PV plants, battery storage and EV charging in ${city.name}, ${city.region}. View our projects and get a free quote.`;
+    const description = `INDIGOST Group designs and builds solar PV plants, BESS (battery energy storage) and EV charging in ${city.name}, ${city.region}. View our projects and get a free quote.`;
+    const faqs = city.faqs.some((f) => /BESS|battery/i.test(f.q))
+        ? city.faqs
+        : [...city.faqs, { q: `Does INDIGOST install BESS (battery storage) in ${city.name}?`, a: `Yes. INDIGOST designs solar + BESS systems with Huawei LUNA2000 batteries for customers across Pakistan, including ${city.name}. Contact the team to size storage for your load and outage pattern.` }];
     const nearCities = city.near.map((s) => CITIES.find((c) => c.slug === s)).filter(Boolean);
 
     return (
@@ -40,7 +43,7 @@ const CityPage = ({ slug: slugProp }) => {
                         { name: 'Services', path: '/services' },
                         { name: city.name, path },
                     ]),
-                    faqSchema(city.faqs),
+                    faqSchema(faqs),
                 ]}
             />
 
@@ -110,7 +113,7 @@ const CityPage = ({ slug: slugProp }) => {
                 </div>
             </section>
 
-            <FaqList items={city.faqs} heading={`${city.name} solar & EV questions`} />
+            <FaqList items={faqs} heading={`${city.name} solar & EV questions`} />
 
             <section className="py-16 bg-background-light">
                 <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center">

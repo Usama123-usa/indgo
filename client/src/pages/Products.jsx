@@ -114,7 +114,7 @@ const Products = () => {
         <div className="bg-background-light font-display text-text-main dark:text-white transition-colors duration-300">
             <Seo
                 title="EV Chargers, Solar & BESS Products in Pakistan | INDIGOST"
-                description="Browse INDIGOST's EV charging stations, solar batteries, BESS solutions and industrial solar components for the Pakistan market."
+                description="Browse INDIGOST's EV charging stations, solar batteries, BESS (battery energy storage) solutions and industrial solar components for the Pakistan market."
                 path="/products"
                 schema={[webPageSchema({ name: 'Products', description: 'EV chargers, solar and BESS products', path: '/products' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }])]}
             />

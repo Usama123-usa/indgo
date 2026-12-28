@@ -47,10 +47,10 @@ const sections = [
         tagIcon: 'solar_power',
         tagColor: 'text-amber-600 bg-amber-50 border-amber-200',
         heading: 'Industrial & Residential',
-        headingAccent: 'Solar Solutions',
+        headingAccent: 'Solar & BESS Solutions',
         description: 'From rooftop home systems to multi-megawatt industrial PV plants, INDIGOST delivers full EPCengineering, procurement, and constructionwith net metering support and long-term O&M contracts across all of Pakistan.',
         bullets: [
-            { icon: 'home', text: 'Residential & commercial rooftop solar' },
+            { icon: 'home', text: 'Rooftop & industrial solar with BESS backup' },
             { icon: 'factory', text: 'Industrial PV plants up to 2.3 MWp+' },
             { icon: 'engineering', text: 'Full EPC modeldesign to commissioning' },
             { icon: 'build', text: 'Operation & maintenance contracts' },

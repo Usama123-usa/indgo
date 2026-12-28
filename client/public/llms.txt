@@ -4,6 +4,7 @@
 
 ## Key facts
 - Founded: 2015
+- BESS = battery energy storage system. INDIGOST pairs solar with Huawei LUNA2000 BESS (e.g. 100kWp solar + 107kWh BESS for UNICEF DHQ Dera Murad; 250kWp solar + 215kWh BESS for UNICEF EPI Warehouse Karachi, in progress)
 - Services: solar PV EPC (feasibility, design, procurement, installation, testing, commissioning, O&M), Huawei battery storage (BESS) integration, EV charging stations
 - EV charging: 240kW DC fast chargers on the M-2 Motorway at Sial, Kallar Kahar and Chakri service areas (Lahore-Islamabad route)
 - Solar projects delivered: 50kWp to 2MW, including 2MW (PAF, Kamra Cantt), 1.47MW (Naveena Denim, Lahore), 1MW (UNICEF, FDI Islamabad), 750kW and 580kW and 450kW plants in Multan
