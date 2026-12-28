@@ -7,7 +7,7 @@
     "dev": "vite",
     "dev:api": "node server/index.js",
     "dev:full": "concurrently \"npm run dev:api\" \"npm run dev\"",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs",
     "lint": "eslint .",
     "optimize:images": "node scripts/optimize-images.js --dir public/images --write",
     "preview": "vite preview"

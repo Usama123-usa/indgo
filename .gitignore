@@ -34,3 +34,4 @@ yarn-error.log*
 # Brain/Artifacts
 brain/
 .gemini/
+dist-server/

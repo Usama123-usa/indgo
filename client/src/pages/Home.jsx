@@ -1,5 +1,7 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
+import { organizationSchema, websiteSchema, webPageSchema, faqSchema } from '../seo/schemas';
+import { HOME_FAQS } from '../seo/cities';
 import Hero from '../components/Hero';
 import Marquee from '../components/Marquee';
 import ServiceSections from '../components/ServiceSections';
@@ -8,60 +10,28 @@ import Vision from '../components/Vision';
 import ServicesShowcase from '../components/ServicesShowcase';
 import DifferenceRow from '../components/DifferenceRow';
 import ProjectShowcase from '../components/ProjectShowcase';
+import AreasServed from '../components/AreasServed';
+import FaqList from '../components/FaqList';
 
 const Home = () => {
-    const organizationSchema = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "INDIGOST Group Pakistan",
-        "url": "https://indigost.com",
-        "logo": "https://indigost.com/images/logo.png",
-        "description": "Pakistan's leading provider of EV charging infrastructure, industrial solar solutions, and Battery Energy Storage Systems (BESS).",
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+92-300-9358751",
-            "contactType": "customer service"
-        }
-    };
-
-    const websiteSchema = {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "INDIGOST Group",
-        "url": "https://indigost.com"
-    };
-
     return (
         <>
-            <Helmet>
-                <title>INDIGOST Group | Leading EV Charging & Solar Solutions in Pakistan</title>
-                <meta name="description" content="INDIGOST Group is Pakistan's premier provider of high-speed EV charging networks, industrial solar energy, and smart BESS solutions. Powering the green revolution." />
-                <link rel="canonical" href="https://indigost.com/" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://indigost.com/" />
-                <meta property="og:site_name" content="INDIGOST Group" />
-                <meta property="og:title" content="INDIGOST Group | Leading EV Charging & Solar Solutions in Pakistan" />
-                <meta property="og:description" content="INDIGOST Group is Pakistan's premier provider of high-speed EV charging networks, industrial solar energy, and smart BESS solutions. Powering the green revolution." />
-                <meta property="og:image" content="https://indigost.com/images/logo.png" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="INDIGOST Group | Leading EV Charging & Solar Solutions in Pakistan" />
-                <meta name="twitter:description" content="INDIGOST Group is Pakistan's premier provider of high-speed EV charging networks, industrial solar energy, and smart BESS solutions. Powering the green revolution." />
-                <meta name="twitter:image" content="https://indigost.com/images/logo.png" />
-                <script type="application/ld+json">
-                    {JSON.stringify(organizationSchema)}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify(websiteSchema)}
-                </script>
-            </Helmet>
+            <Seo
+                title="INDIGOST Group | Leading EV, Solar & BESS Solutions in Pakistan"
+                description="INDIGOST Group: leading EV charging, solar and BESS (battery energy storage) solutions in Pakistan. 240kW fast chargers, industrial solar EPC, projects in Lahore, Islamabad, Multan & Bahawalpur."
+                path="/"
+                schema={[organizationSchema(), websiteSchema(), webPageSchema({ name: 'INDIGOST Group', description: 'Solar, battery storage and EV charging in Pakistan', path: '/' }), faqSchema(HOME_FAQS)]}
+            />
             <Hero />
             <Marquee />
-            <ServiceSections />
-            <Features />
-            <ServicesShowcase />
-            <DifferenceRow />
-            <ProjectShowcase />
-            <Vision />
+            <div className="cv-auto"><ServiceSections /></div>
+            <div className="cv-auto"><Features /></div>
+            <div className="cv-auto"><ServicesShowcase /></div>
+            <div className="cv-auto"><DifferenceRow /></div>
+            <div className="cv-auto"><ProjectShowcase /></div>
+            <div className="cv-auto"><Vision /></div>
+            <div className="cv-auto"><AreasServed /></div>
+            <div className="cv-auto"><FaqList items={HOME_FAQS} heading="INDIGOST Group: frequently asked questions" /></div>
         </>
     );
 };

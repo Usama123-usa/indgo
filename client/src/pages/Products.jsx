@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
+import { webPageSchema, breadcrumbSchema } from '../seo/schemas';
 
 const products = [
     {
@@ -9,7 +10,7 @@ const products = [
         title: 'EV Charging Stations',
         subtitle: 'Focus Product',
         description: 'Ultra-fast, intelligent charging infrastructure tailored for Pakistan\'s grid. Compatible with all modern EVs, featuring smart load balancing and app connectivity.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCEdECVrMnuNaEkWcqw_pt0loqlkrS2Hygc-I1-0_sfdatB9_dYgHt4Z2aZLJGeYQFdoIwu-qQ1UhquHM-rKkgIudl1zeR38UVeKqSgJw1hYo8B_-mtlOA8Y6Rapt9RQYI93gdcH-dS6Mz_Yr84tl9fp0r_FJxPh0xBo0igY9JX9jScyz9gODlC6GQhaWU-rvglqIXEgAYgDr7gvb765aCsZLn6poib_xfnBU7cOyIDpElvdgWcPlsbepWvYnzSP17sLqbBvwBUrqM',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCEdECVrMnuNaEkWcqw_pt0loqlkrS2Hygc-I1-0_sfdatB9_dYgHt4Z2aZLJGeYQFdoIwu-qQ1UhquHM-rKkgIudl1zeR38UVeKqSgJw1hYo8B_-mtlOA8Y6Rapt9RQYI93gdcH-dS6Mz_Yr84tl9fp0r_FJxPh0xBo0igY9JX9jScyz9gODlC6GQhaWU-rvglqIXEgAYgDr7gvb765aCsZLn6poib_xfnBU7cOyIDpElvdgWcPlsbepWvYnzSP17sLqbBvwBUrqM=w800-rj-l72',
         modalTitle: 'EV Charging Stations',
         modalDesc: 'Our EV charging stations are engineered specifically for Pakistan\'s environment and grid, utilizing ultra-fast charging technology to minimize downtime. Compatible with all modern EVs, they feature smart app connectivity, IP65 protection, and intelligent load balancing. We are dedicated to accelerating the adoption of green mobility across Pakistan.',
         isFeatured: true,
@@ -24,7 +25,7 @@ const products = [
         category: 'ev',
         title: 'EV Batteries',
         description: 'Long-range, high-density modular battery packs designed for performance and longevity.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDvTSJ1tByJQw4SIH1PvrYCQmQiHBIiABento7R2jGpHob8N4DrrRC1sdpGt4XpDzox62AUFwCSOMp4FgJdY7OzecaWt6cZU7QQZJVveuoYqX_zX1Mns8GEU_N3J6Yn6RbBUG3FkAxYDp-7HnoZmrfbGxRbT7PTemuAGAxZJDz5f-XLWCnOQxwQCVKnjS6zom64_IHM0qYRlawkPLBa8lppD9sEP49A22TLrqlxaoNNS5BquG_Cb-Z62CsJjJvCEMyySBCdEUEGwOQ',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDvTSJ1tByJQw4SIH1PvrYCQmQiHBIiABento7R2jGpHob8N4DrrRC1sdpGt4XpDzox62AUFwCSOMp4FgJdY7OzecaWt6cZU7QQZJVveuoYqX_zX1Mns8GEU_N3J6Yn6RbBUG3FkAxYDp-7HnoZmrfbGxRbT7PTemuAGAxZJDz5f-XLWCnOQxwQCVKnjS6zom64_IHM0qYRlawkPLBa8lppD9sEP49A22TLrqlxaoNNS5BquG_Cb-Z62CsJjJvCEMyySBCdEUEGwOQ=w800-rj-l72',
         modalTitle: 'EV Batteries',
         modalDesc: 'INDIGOST Group presents advanced Lithium-ion battery packs featuring high-density modular designs for extended life and superior range. Rigorously tested for Pakistan\'s high-temperature climate, we ensure uncompromised performance and safety. Our advanced cooling and Battery Management Systems (BMS) set a new market standard.',
         badge: { icon: 'battery_full', text: 'High Capacity' }
@@ -34,7 +35,7 @@ const products = [
         category: 'solar',
         title: 'ESS Solutions',
         description: 'Advanced Energy Storage Systems for optimizing power usage and industrial stability.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBMyyYXsKvXBQuPPKHGLDLiNlACgN9ZnOsCMHDaTmJZHlAF2v2UfXYUshLK4Q4sS6TELvUVH9qJSd_xC6G6_trIlp5ExmcZxN7dhQEPFUm_KYDzL4PlmCIjGuXx8LnYDB1IQ16DZyqeNKIyWXRXxR0hv3SiTu2ehQqyLYsjkk2hnVBWiAnAiS2OorPzPho7EnSQxOVXXcUbh3PMJSyeQCjDamlzyvuKw3ovoT55SA8RuW_aI06KY4t6vhHm_uiuKJVEZyVqCfzCeyY',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBMyyYXsKvXBQuPPKHGLDLiNlACgN9ZnOsCMHDaTmJZHlAF2v2UfXYUshLK4Q4sS6TELvUVH9qJSd_xC6G6_trIlp5ExmcZxN7dhQEPFUm_KYDzL4PlmCIjGuXx8LnYDB1IQ16DZyqeNKIyWXRXxR0hv3SiTu2ehQqyLYsjkk2hnVBWiAnAiS2OorPzPho7EnSQxOVXXcUbh3PMJSyeQCjDamlzyvuKw3ovoT55SA8RuW_aI06KY4t6vhHm_uiuKJVEZyVqCfzCeyY=w800-rj-l72',
         modalTitle: 'ESS Solutions',
         modalDesc: 'Energy Storage Systems (ESS) are essential for modern industrial efficiency. Our solutions capture excess energy for use during peak hours or outages, significantly reducing costs and ensuring system stability. Features include advanced inverter integration and comprehensive monitoring software.',
         badge: { icon: 'factory', text: 'Industrial' }
@@ -44,7 +45,7 @@ const products = [
         category: 'solar',
         title: 'BESS',
         description: 'Grid-scale Battery Energy Storage Systems for large scale deployments.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqTINHBRuPWhG59iuN5sIj-np-MuD8-CTykJFDPO1h9zomLsx4vHCh6xUZlGCI1RH561ANtJdPooA4r2Lzgsvui5sTN6fadj1h2z3zERCmdTZvHXAEs1NYMJZJvSOupGRJ8esDB-ikjkAFPrjlosMTTwQxHlB7SZrFbVxFxgWIr2yx878ZTsn8JzkrF8tAttsMvm-oA7IqaMMgUYJJ45q4TRo3Hx5M4HR_QRpUo5q-6iL9K4914xW_req7Xu46_xZ-JlpYx8Gd8nk',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqTINHBRuPWhG59iuN5sIj-np-MuD8-CTykJFDPO1h9zomLsx4vHCh6xUZlGCI1RH561ANtJdPooA4r2Lzgsvui5sTN6fadj1h2z3zERCmdTZvHXAEs1NYMJZJvSOupGRJ8esDB-ikjkAFPrjlosMTTwQxHlB7SZrFbVxFxgWIr2yx878ZTsn8JzkrF8tAttsMvm-oA7IqaMMgUYJJ45q4TRo3Hx5M4HR_QRpUo5q-6iL9K4914xW_req7Xu46_xZ-JlpYx8Gd8nk=w800-rj-l72',
         modalTitle: 'BESS',
         modalDesc: 'Our Grid-scale Battery Energy Storage Systems (BESS) offer superior large-scale energy management, balancing renewable sources like Solar and Wind with the grid. Essential for maximizing solar utility at night, INDIGOST provides full-spectrum installation and technical support for these critical technologies.',
         badge: { icon: 'grid_view', text: 'Grid Scale' }
@@ -54,7 +55,7 @@ const products = [
         category: 'solar',
         title: 'Solar Installation',
         description: 'Professional roof and ground mounting services for residential & commercial arrays.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw=w800-rj-l72',
         modalTitle: 'Solar Installation',
         modalDesc: 'We offer professional turnkey solar installation services. Our team manages every step, from initial site surveys to final mounting. We also provide full technical assistance for net-metering, enabling you to sell excess power back to the grid. We adhere to the highest quality standards, ensuring durability for years to come.',
         badge: { icon: 'solar_power', text: 'Turnkey' }
@@ -64,7 +65,7 @@ const products = [
         category: 'solar',
         title: 'Solar Designing',
         description: 'Custom blueprints and engineering planning for maximum efficiency and yield.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDthetthFg3rPLhaPMWLASyF3JDdI3jYXnFvtMkXbQWLa9WyrX-i_MhU7fcAj5wTiuvdVGh1hts771_NjIgGt35APW6sAeZMe29wxprECvwoLKoqu62NhAPGKgCTgL5g6FjIEhJcCBjtw_RyH8KVoyuN7wyKzzAYsOoHrfoOx3fD82m-5Jm9NAjvAPscO1gsnS97jS4xb3_PIeHl-FHl0HyXG4T-79qedaMtvA7jD--N0c5CKr54dzExpVbnGB4okFlNsUarNcrMtw',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDthetthFg3rPLhaPMWLASyF3JDdI3jYXnFvtMkXbQWLa9WyrX-i_MhU7fcAj5wTiuvdVGh1hts771_NjIgGt35APW6sAeZMe29wxprECvwoLKoqu62NhAPGKgCTgL5g6FjIEhJcCBjtw_RyH8KVoyuN7wyKzzAYsOoHrfoOx3fD82m-5Jm9NAjvAPscO1gsnS97jS4xb3_PIeHl-FHl0HyXG4T-79qedaMtvA7jD--N0c5CKr54dzExpVbnGB4okFlNsUarNcrMtw=w800-rj-l72',
         modalTitle: 'Solar Designing',
         modalDesc: 'Superior solar systems rely on superior design. INDIGOST\'s engineering team develops custom blueprints optimized for shadow analysis and maximum sunlight exposure. Our specialized design software and expertise can boost system efficiency by 20-30%.',
         badge: { icon: 'architecture', text: 'Engineering' }
@@ -74,7 +75,7 @@ const products = [
         category: 'solar',
         title: 'Solar Washing',
         description: 'Automated and manual panel cleaning services to maintain peak output performance.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhjCnjS275j3VLTaRIfxqRNzHqQd0KXXJiSOLNgr0EIAiX-_0un7zjTgF_XPhETXfpeRmtGXbQvrARZ0mCWwTpisLAjPibVoW8MrwbLv_7xJo7JdUx8JEZC-RHHd2CKTpkepnq4-k8Rt9qBaQ082M_gFqsaUBfB90XLKEi3EPCk06oekBNtdi9YVS9JCiSAbV_4acU7lM4r8F3MkEHflYXqADUCHy6HtFJhXP3JznumQqpL2o-cicQp11nydbUeEOtXunuxx6ytfI',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhjCnjS275j3VLTaRIfxqRNzHqQd0KXXJiSOLNgr0EIAiX-_0un7zjTgF_XPhETXfpeRmtGXbQvrARZ0mCWwTpisLAjPibVoW8MrwbLv_7xJo7JdUx8JEZC-RHHd2CKTpkepnq4-k8Rt9qBaQ082M_gFqsaUBfB90XLKEi3EPCk06oekBNtdi9YVS9JCiSAbV_4acU7lM4r8F3MkEHflYXqADUCHy6HtFJhXP3JznumQqpL2o-cicQp11nydbUeEOtXunuxx6ytfI=w800-rj-l72',
         modalTitle: 'Solar Washing',
         modalDesc: 'Dust and dirt can significantly hamper solar performance. Our solar washing service utilizes safe, automated, and manual techniques to clean panel surfaces without damaging the glass, ensuring optimal sunlight absorption. Regular maintenance guarantees your system operates at peak production.',
         badge: { icon: 'cleaning_services', text: 'Maintenance' }
@@ -84,7 +85,7 @@ const products = [
         category: 'solar',
         title: 'Solar Implementation',
         description: 'End-to-end execution of solar projects from permits to power-on.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg=w800-rj-l72',
         modalTitle: 'Solar Implementation',
         modalDesc: 'We turn plans into reality. INDIGOST offers comprehensive project management, covering permitting, equipment sourcing, and technical execution. We are committed to delivering projects on time and within budget.',
         badge: { icon: 'engineering', text: 'Full Scale' }
@@ -94,7 +95,7 @@ const products = [
         category: 'solar',
         title: 'Electrical DB Panels',
         description: 'Smart distribution boards ensuring safety and intelligent routing.',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA18zjsNDWMlUg9pdbntJOpio29DA-ye1vK9kqBinR47how7ZAZbMWKLexVENBeWbbJYl8Tv5U0cxn5y1zm_I8rAoVdIR9bMoHuGNZLktP4r-KdSzSGr5svTPiK-hqYR_XijmS4yaPseIb3eH0-JOsIV7BRKofRQxFW7Omtetqw5u3Yn9Z7IFMYpi5sAVRJ1o-Mda-obtQ3jdHcnb04khS9PlUp9w7nJ_wurBBcs2Yeix5Sg4cKYI2l98uL-5i7CTTEj3edAMzcJ_c',
+        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA18zjsNDWMlUg9pdbntJOpio29DA-ye1vK9kqBinR47how7ZAZbMWKLexVENBeWbbJYl8Tv5U0cxn5y1zm_I8rAoVdIR9bMoHuGNZLktP4r-KdSzSGr5svTPiK-hqYR_XijmS4yaPseIb3eH0-JOsIV7BRKofRQxFW7Omtetqw5u3Yn9Z7IFMYpi5sAVRJ1o-Mda-obtQ3jdHcnb04khS9PlUp9w7nJ_wurBBcs2Yeix5Sg4cKYI2l98uL-5i7CTTEj3edAMzcJ_c=w800-rj-l72',
         modalTitle: 'Electrical DB Panels',
         modalDesc: 'Our Electrical Distribution Boards (DB) represent the pinnacle of safety and smart power routing. These panels intelligently manage solar and grid inputs, featuring integrated voltage protection and circuit breakers to safeguard your equipment. Every panel is manufactured to rigorous industry-grade standards.',
         badge: { icon: 'settings_input_component', text: 'Infrastructure' }
@@ -111,21 +112,12 @@ const Products = () => {
 
     return (
         <div className="bg-background-light font-display text-text-main dark:text-white transition-colors duration-300">
-            <Helmet>
-                <title>EV Charging Stations & Solar Products Pakistan | INDIGOST</title>
-                <meta name="description" content="Browse INDIGOST's range of premium EV charging stations, solar batteries, BESS solutions and industrial solar components designed for the Pakistan market." />
-                <link rel="canonical" href="https://indigost.com/products" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://indigost.com/products" />
-                <meta property="og:site_name" content="INDIGOST Group" />
-                <meta property="og:title" content="EV Charging Stations & Solar Products Pakistan | INDIGOST" />
-                <meta property="og:description" content="Browse INDIGOST's range of premium EV charging stations, solar batteries, BESS solutions and industrial solar components designed for the Pakistan market." />
-                <meta property="og:image" content="https://indigost.com/images/logo.png" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="EV Charging Stations & Solar Products Pakistan | INDIGOST" />
-                <meta name="twitter:description" content="Browse INDIGOST's range of premium EV charging stations, solar batteries, BESS solutions and industrial solar components designed for the Pakistan market." />
-                <meta name="twitter:image" content="https://indigost.com/images/logo.png" />
-            </Helmet>
+            <Seo
+                title="EV Chargers, Solar & BESS Products in Pakistan | INDIGOST"
+                description="Browse INDIGOST's EV charging stations, solar batteries, BESS solutions and industrial solar components for the Pakistan market."
+                path="/products"
+                schema={[webPageSchema({ name: 'Products', description: 'EV chargers, solar and BESS products', path: '/products' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }])]}
+            />
             <main className="relative flex flex-col items-center w-full min-h-screen pb-20 overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-[600px] bg-gradient-radial from-primary/10 to-transparent opacity-70 pointer-events-none -z-10"></div>
                 <div className="absolute top-[10%] right-[-5%] w-[600px] h-[600px] rounded-full bg-secondary/10 blur-[100px] pointer-events-none -z-10"></div>
@@ -187,7 +179,7 @@ const Products = () => {
                                     <div className="grid md:grid-cols-2 h-full">
                                         <div className="relative h-64 md:h-full w-full bg-indigo-50 dark:bg-indigo-950 overflow-hidden">
                                             <div className="absolute inset-0 bg-gradient-to-tr from-secondary/20 to-transparent z-10"></div>
-                                            <div className="w-full h-full bg-center bg-cover transform group-hover:scale-105 transition-transform duration-700" style={{ backgroundImage: `url('${product.image}')` }}></div>
+                                            <img src={product.image} alt={product.name || product.title} width="800" height="600" loading="lazy" decoding="async" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                                             <div className="shine-overlay z-20"></div>
                                         </div>
                                         <div className="relative p-8 z-30 flex flex-col justify-center bg-white dark:bg-card-bg-dark">
@@ -216,7 +208,7 @@ const Products = () => {
                                     <>
                                         <div className="relative h-56 w-full bg-indigo-50 dark:bg-indigo-950 overflow-hidden">
                                             <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent z-10"></div>
-                                            <div className="w-full h-full bg-center bg-cover transform group-hover:scale-105 transition-transform duration-700" style={{ backgroundImage: `url('${product.image}')` }}></div>
+                                            <img src={product.image} alt={product.name || product.title} width="800" height="600" loading="lazy" decoding="async" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                                             <div className="shine-overlay z-20"></div>
                                         </div>
                                         <div className="relative p-6 z-30">

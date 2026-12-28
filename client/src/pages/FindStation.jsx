@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
+import { webPageSchema, breadcrumbSchema } from '../seo/schemas';
+import { url } from '../seo/config';
 
 const stations = [
     {
@@ -46,57 +48,12 @@ const FindStation = () => {
 
     return (
         <div className="bg-background-light min-h-screen">
-            <Helmet>
-                <title>Find EV Charging Station Pakistan | M-2 Motorway Fast Chargers</title>
-                <meta name="description" content="Locate INDIGOST 240kW ultra-fast EV charging stations along the M-2 Motorway (Sial, Kallar Kahar, Chakri). Plan your electric journey across Pakistan." />
-                <link rel="canonical" href="https://indigost.com/find-station" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://indigost.com/find-station" />
-                <meta property="og:site_name" content="INDIGOST Group" />
-                <meta property="og:title" content="Find EV Charging Station Pakistan | M-2 Motorway Fast Chargers" />
-                <meta property="og:description" content="Locate INDIGOST 240kW ultra-fast EV charging stations along the M-2 Motorway (Sial, Kallar Kahar, Chakri). Plan your electric journey across Pakistan." />
-                <meta property="og:image" content="https://indigost.com/images/logo.png" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Find EV Charging Station Pakistan | M-2 Motorway Fast Chargers" />
-                <meta name="twitter:description" content="Locate INDIGOST 240kW ultra-fast EV charging stations along the M-2 Motorway (Sial, Kallar Kahar, Chakri). Plan your electric journey across Pakistan." />
-                <meta name="twitter:image" content="https://indigost.com/images/logo.png" />
-                <script type="application/ld+json">{JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "ItemList",
-                    "name": "INDIGOST EV Charging StationsM-2 Motorway",
-                    "url": "https://indigost.com/find-station",
-                    "itemListElement": [
-                        {
-                            "@type": "ListItem",
-                            "position": 1,
-                            "item": {
-                                "@type": "LocalBusiness",
-                                "name": "INDIGOST EV ChargingSial Service Area",
-                                "description": "240kW DC Fast Charger on M-2 Motorway at Sial Service Area",
-                                "geo": { "@type": "GeoCoordinates", "latitude": 32.0645, "longitude": 73.1687 }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 2,
-                            "item": {
-                                "@type": "LocalBusiness",
-                                "name": "INDIGOST EV ChargingKallar Kahar Service Area",
-                                "description": "240kW DC Fast Charger on M-2 Motorway at Kallar Kahar Service Area"
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 3,
-                            "item": {
-                                "@type": "LocalBusiness",
-                                "name": "INDIGOST EV ChargingChakri Service Area",
-                                "description": "240kW DC Fast Charger on M-2 Motorway at Chakri Service Area"
-                            }
-                        }
-                    ]
-                })}</script>
-            </Helmet>
+            <Seo
+                title="EV Charging Stations on M-2 Motorway | 240kW Fast Chargers"
+                description="Find INDIGOST 240kW DC ultra-fast EV chargers on the M-2 Motorway at Sial, Kallar Kahar and Chakri service areas, between Lahore and Islamabad."
+                path="/find-station"
+                schema={[webPageSchema({ name: 'EV charging stations on the M-2 Motorway', description: 'INDIGOST 240kW DC fast chargers on the M-2 Motorway', path: '/find-station' }), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'INDIGOST EV charging stations, M-2 Motorway', url: url('/find-station'), itemListElement: [['Sial Service Area', 32.0645, 73.1687], ['Kallar Kahar Service Area', 32.7719, 72.7144], ['Chakri Service Area', 33.2458, 72.7844]].map(([n, lat, lng], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ElectricVehicleChargingStation', name: 'INDIGOST EV Charging, ' + n + ', M-2 Motorway', description: '240kW DC fast charger at the ' + n + ' on the M-2 Motorway (operational)', url: url('/find-station'), brand: { '@type': 'Brand', name: 'INDIGOST' }, geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng }, address: { '@type': 'PostalAddress', streetAddress: n + ', M-2 Motorway', addressRegion: 'Punjab', addressCountry: 'PK' } } })) }, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Find a station', path: '/find-station' }])]}
+            />
             {/* Hero Section */}
             <section className="bg-deep-indigo text-white py-16 px-6 lg:px-8 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-1/3 h-full bg-accent opacity-10 blur-3xl transform translate-x-1/2"></div>

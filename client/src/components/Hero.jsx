@@ -5,7 +5,7 @@ const sliderData = [
     {
         badge: "Live: Pakistan's Fastest Charging Network",
         h1: "Electrifying <br/><span class='text-transparent bg-clip-text bg-gradient-to-r from-accent to-emerald-200'>Pakistan's</span> <br/> Future Journey.",
-        p: "From Karachi to Khyber, INDIGOST is building the backbone of sustainable transportation. World-class EV charging & smart solar solutions tailored for the nation.",
+        p: "From Karachi to Khyber, INDIGOST is building the backbone of sustainable transportation. World-class EV charging, smart solar & BESS (battery storage) solutions tailored for the nation.",
         bg: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=60&w=1400&auto=format&fit=crop"
     },
     {

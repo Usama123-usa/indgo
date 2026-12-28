@@ -1,28 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
+import { webPageSchema, breadcrumbSchema } from '../seo/schemas';
 
 const About = () => {
     return (
         <div className="bg-background-light font-display text-text-main antialiased overflow-x-hidden selection:bg-secondary selection:text-white">
-            <Helmet>
-                <title>About INDIGOST Group | Pakistan's Solar & EV Pioneers</title>
-                <meta name="description" content="Established in 2015, INDIGOST Group is a leader in Engineering, Procurement, and Construction (EPC) for solar energy and EV charging infrastructure in Pakistan." />
-                <link rel="canonical" href="https://indigost.com/about" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://indigost.com/about" />
-                <meta property="og:site_name" content="INDIGOST Group" />
-                <meta property="og:title" content="About INDIGOST Group | Pakistan's Solar & EV Pioneers" />
-                <meta property="og:description" content="Established in 2015, INDIGOST Group is a leader in Engineering, Procurement, and Construction (EPC) for solar energy and EV charging infrastructure in Pakistan." />
-                <meta property="og:image" content="https://indigost.com/images/logo.png" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="About INDIGOST Group | Pakistan's Solar & EV Pioneers" />
-                <meta name="twitter:description" content="Established in 2015, INDIGOST Group is a leader in Engineering, Procurement, and Construction (EPC) for solar energy and EV charging infrastructure in Pakistan." />
-                <meta name="twitter:image" content="https://indigost.com/images/logo.png" />
-            </Helmet>
+            <Seo
+                title="About INDIGOST | Solar, BESS & EV Charging Experts Pakistan"
+                description="Established in 2015, INDIGOST Group is a Pakistani EPC company for solar energy, battery storage and EV charging, with offices in Islamabad, Lahore and Bahawalpur."
+                path="/about"
+                schema={[webPageSchema({ name: 'About INDIGOST Group', description: 'About INDIGOST Group', path: '/about' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])]}
+            />
             {/* Hero Section */}
             <div className="relative w-full">
-                <div className="flex min-h-[560px] flex-col gap-6 bg-cover bg-center items-center justify-center p-4 relative" style={{ backgroundImage: 'linear-gradient(rgba(30, 27, 75, 0.8) 0%, rgba(16, 185, 129, 0.2) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpHGWgcqdR0VBz0MzHq0jrbb-yf5kbk6Bdx8VFG78r_sVtV5QMUMX78m4PpNH3srn_Bt_ewVsZbN2gXwlcC-V1Dx32hcDJ1JYdQ92jaHfDLyKOruDAPjgvZRZkeqNe3DHzYghyTZ89mrS0Izzp2pou_Gz5xKieiT3q8d1SWTF3FXRM5JPKmHXKlz4HTFvkjuJMM4_SfXQA40DQT2Ik1QS6xtnkgxczbwxTU2xbynRnVP1j7DuAUcLb9xX3bW-Qd_R79Y8Zc3S3sFg")' }}>
+                <div className="flex min-h-[560px] flex-col gap-6 bg-cover bg-center items-center justify-center p-4 relative" style={{ backgroundImage: 'linear-gradient(rgba(30, 27, 75, 0.8) 0%, rgba(16, 185, 129, 0.2) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpHGWgcqdR0VBz0MzHq0jrbb-yf5kbk6Bdx8VFG78r_sVtV5QMUMX78m4PpNH3srn_Bt_ewVsZbN2gXwlcC-V1Dx32hcDJ1JYdQ92jaHfDLyKOruDAPjgvZRZkeqNe3DHzYghyTZ89mrS0Izzp2pou_Gz5xKieiT3q8d1SWTF3FXRM5JPKmHXKlz4HTFvkjuJMM4_SfXQA40DQT2Ik1QS6xtnkgxczbwxTU2xbynRnVP1j7DuAUcLb9xX3bW-Qd_R79Y8Zc3S3sFg=w800-rj-l72")' }}>
                     <div className="absolute inset-0 bg-gradient-to-t from-background-light to-transparent opacity-95"></div>
                     <div className="relative z-10 flex flex-col gap-4 text-center max-w-3xl">
                         <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-primary/20 backdrop-blur-sm border border-primary/30 text-deep-indigo text-xs font-medium mx-auto mb-2">
@@ -50,14 +42,14 @@ const About = () => {
                 {/* Mission / Vision */}
                 <div className="py-16 grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="group relative overflow-hidden rounded-xl h-[350px] shadow-lg border border-indigo-100">
-                        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'linear-gradient(0deg, rgba(67, 56, 202, 0.9) 0%, rgba(67, 56, 202, 0.4) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0RfcrBXcdC_3EnHSCqWxCScEvFPqSM4zGT2eu8Ks6QNxqFxbQ4uvHpk0NHbWIBxJzYS95pQFUBJVCJM1ypdlQonsX7TcWNyIqGXOjCZKn_THgNoqt2YBoButMxp3FRplTKwWWpIY3O9UJNFUmMzMjWy2DhP1F4w_5vyEg1bS5wsxr06X9qkjhamEIZ6cR-NkqQBqf4XEOeVxYDcPnwYLWO43cxSIrIvy0zudVrquHyeCmY7k9HTR9qiN9jnj-gqjKdx6qDLH60mI")' }}></div>
+                        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'linear-gradient(0deg, rgba(67, 56, 202, 0.9) 0%, rgba(67, 56, 202, 0.4) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0RfcrBXcdC_3EnHSCqWxCScEvFPqSM4zGT2eu8Ks6QNxqFxbQ4uvHpk0NHbWIBxJzYS95pQFUBJVCJM1ypdlQonsX7TcWNyIqGXOjCZKn_THgNoqt2YBoButMxp3FRplTKwWWpIY3O9UJNFUmMzMjWy2DhP1F4w_5vyEg1bS5wsxr06X9qkjhamEIZ6cR-NkqQBqf4XEOeVxYDcPnwYLWO43cxSIrIvy0zudVrquHyeCmY7k9HTR9qiN9jnj-gqjKdx6qDLH60mI=w800-rj-l72")' }}></div>
                         <div className="absolute inset-0 flex flex-col justify-end p-8">
                             <h3 className="text-white text-3xl font-bold mb-2">Our Mission</h3>
                             <p className="text-indigo-100 text-lg leading-relaxed">Empowering communities through sustainable solar solutions that reduce carbon emissions and fossil fuel dependence.</p>
                         </div>
                     </div>
                     <div className="group relative overflow-hidden rounded-xl h-[350px] shadow-lg border border-indigo-100">
-                        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'linear-gradient(0deg, rgba(30, 27, 75, 0.9) 0%, rgba(16, 185, 129, 0.2) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCOon2Sfz0jyG0Crp0NZeNtAYpZ-dMAPRJEK8LcAMSUJxTGMCIsu2J2aJmJBBKnWbPeOCRZdOJ0qPaZhVbHS7tgZmKX351A_3Xw6eNDW2La9cMKH5q1nM3PEQ8XXpxm1uXwszmeafK_tF5JNiwInJ9qYxdaJZwZjPOofPytnJSon3PjY2vM2lRzPOxcTQ_fc98Fiwypg5JN0ZjRKDDalteh5V5ir0WPGUsZxbs_Z5OZy8iS25QQ8torkcAnYYye4SpY9v1zFtGAqRs")' }}></div>
+                        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'linear-gradient(0deg, rgba(30, 27, 75, 0.9) 0%, rgba(16, 185, 129, 0.2) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCOon2Sfz0jyG0Crp0NZeNtAYpZ-dMAPRJEK8LcAMSUJxTGMCIsu2J2aJmJBBKnWbPeOCRZdOJ0qPaZhVbHS7tgZmKX351A_3Xw6eNDW2La9cMKH5q1nM3PEQ8XXpxm1uXwszmeafK_tF5JNiwInJ9qYxdaJZwZjPOofPytnJSon3PjY2vM2lRzPOxcTQ_fc98Fiwypg5JN0ZjRKDDalteh5V5ir0WPGUsZxbs_Z5OZy8iS25QQ8torkcAnYYye4SpY9v1zFtGAqRs=w800-rj-l72")' }}></div>
                         <div className="absolute inset-0 flex flex-col justify-end p-8">
                             <h3 className="text-white text-3xl font-bold mb-2">Our Vision</h3>
                             <p className="text-indigo-100 text-lg leading-relaxed">A future where Pakistan is a hub of renewable energy adoption, leading the charge as pioneers of green transformation.</p>

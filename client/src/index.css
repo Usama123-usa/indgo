@@ -104,3 +104,6 @@
     @apply transition-opacity duration-[1500ms] ease-in-out absolute inset-0 w-full h-full bg-cover bg-center;
   }
 }
+/* Skip layout/paint of off-screen sections until the visitor scrolls near them (big win on long pages). */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+.cv-card { content-visibility: auto; contain-intrinsic-size: auto 420px; }

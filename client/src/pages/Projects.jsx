@@ -1,7 +1,50 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
+import { webPageSchema, breadcrumbSchema } from '../seo/schemas';
 import projectUthalDho from '../assets/project_uthal_dho.webp';
+
+
+// Auto-advancing photo slideshow for projects that have more than one picture.
+const ProjectSlider = ({ images, title, interval = 2500 }) => {
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        if (images.length < 2) return undefined;
+        // Restarts after every change (including a dot click), and never stops on hover.
+        const timer = setTimeout(() => setIndex((i) => (i + 1) % images.length), interval);
+        return () => clearTimeout(timer);
+    }, [index, images.length, interval]);
+
+    return (
+        <div className="absolute inset-0">
+            {images.map((src, i) => (
+                <img
+                    key={src}
+                    src={src}
+                    alt={`${title} - photo ${i + 1} of ${images.length}`}
+                    width="1000"
+                    height="750"
+                    loading="eager"
+                    decoding="async"
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'opacity-0'}`}
+                    aria-hidden={i !== index}
+                />
+            ))}
+            <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+                {images.map((_, i) => (
+                    <button
+                        key={i}
+                        type="button"
+                        aria-label={`Show photo ${i + 1}`}
+                        onClick={() => setIndex(i)}
+                        className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-white' : 'w-2 bg-white/60 hover:bg-white'}`}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+};
 
 const Projects = () => {
     const [filter, setFilter] = useState('All Projects');
@@ -19,7 +62,7 @@ const Projects = () => {
                 { icon: "battery_charging_full", value: "215kWh", label: "BESS" },
                 { icon: "engineering", value: "EPC", label: "Model" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqTINHBRuPWhG59iuN5sIj-np-MuD8-CTykJFDPO1h9zomLsx4vHCh6xUZlGCI1RH561ANtJdPooA4r2Lzgsvui5sTN6fadj1h2z3zERCmdTZvHXAEs1NYMJZJvSOupGRJ8esDB-ikjkAFPrjlosMTTwQxHlB7SZrFbVxFxgWIr2yx878ZTsn8JzkrF8tAttsMvm-oA7IqaMMgUYJJ45q4TRo3Hx5M4HR_QRpUo5q-6iL9K4914xW_req7Xu46_xZ-JlpYx8Gd8nk"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqTINHBRuPWhG59iuN5sIj-np-MuD8-CTykJFDPO1h9zomLsx4vHCh6xUZlGCI1RH561ANtJdPooA4r2Lzgsvui5sTN6fadj1h2z3zERCmdTZvHXAEs1NYMJZJvSOupGRJ8esDB-ikjkAFPrjlosMTTwQxHlB7SZrFbVxFxgWIr2yx878ZTsn8JzkrF8tAttsMvm-oA7IqaMMgUYJJ45q4TRo3Hx5M4HR_QRpUo5q-6iL9K4914xW_req7Xu46_xZ-JlpYx8Gd8nk=w800-rj-l72"
         },
         {
             id: 2,
@@ -33,7 +76,13 @@ const Projects = () => {
                 { icon: "battery_charging_full", value: "107kWh", label: "BESS" },
                 { icon: "calendar_month", value: "3 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw"
+            images: [
+                '/images/projects/dera-murad-solar-structure.webp',
+                '/images/projects/dera-murad-inverters.webp',
+                '/images/projects/dera-murad-bess-cabinet.webp',
+                '/images/projects/dera-murad-solar-panels.webp'
+            ],
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw=w800-rj-l72"
         },
         {
             id: 3,
@@ -47,7 +96,13 @@ const Projects = () => {
                 { icon: "battery_charging_full", value: "107kWh", label: "BESS" },
                 { icon: "calendar_month", value: "3 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDthetthFg3rPLhaPMWLASyF3JDdI3jYXnFvtMkXbQWLa9WyrX-i_MhU7fcAj5wTiuvdVGh1hts771_NjIgGt35APW6sAeZMe29wxprECvwoLKoqu62NhAPGKgCTgL5g6FjIEhJcCBjtw_RyH8KVoyuN7wyKzzAYsOoHrfoOx3fD82m-5Jm9NAjvAPscO1gsnS97jS4xb3_PIeHl-FHl0HyXG4T-79qedaMtvA7jD--N0c5CKr54dzExpVbnGB4okFlNsUarNcrMtw"
+            images: [
+                '/images/projects/dera-allahyar-solar-array.webp',
+                '/images/projects/dera-allahyar-inverters.webp',
+                '/images/projects/dera-allahyar-bess-cabinet.webp',
+                '/images/projects/dera-allahyar-solar-panels.webp'
+            ],
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDthetthFg3rPLhaPMWLASyF3JDdI3jYXnFvtMkXbQWLa9WyrX-i_MhU7fcAj5wTiuvdVGh1hts771_NjIgGt35APW6sAeZMe29wxprECvwoLKoqu62NhAPGKgCTgL5g6FjIEhJcCBjtw_RyH8KVoyuN7wyKzzAYsOoHrfoOx3fD82m-5Jm9NAjvAPscO1gsnS97jS4xb3_PIeHl-FHl0HyXG4T-79qedaMtvA7jD--N0c5CKr54dzExpVbnGB4okFlNsUarNcrMtw=w800-rj-l72"
         },
         {
             id: 4,
@@ -61,7 +116,13 @@ const Projects = () => {
                 { icon: "battery_charging_full", value: "161kWh", label: "BESS" },
                 { icon: "calendar_month", value: "3 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg"
+            images: [
+                '/images/projects/loralai-solar-array.webp',
+                '/images/projects/loralai-inverters.webp',
+                '/images/projects/loralai-bess-cabinet.webp',
+                '/images/projects/loralai-solar-panels.webp'
+            ],
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg=w800-rj-l72"
         },
         {
             id: 5,
@@ -75,7 +136,12 @@ const Projects = () => {
                 { icon: "battery_charging_full", value: "645kWh", label: "BESS" },
                 { icon: "calendar_month", value: "6 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOhBu-R2EEGPUXda-fEwQYgj9lY3Ga_OzaBkEGWba_BTTY6rnhhMGSiwvWZw8T9l2piJi11q3h-b-BabuKx6MUr1KoJadJmUHOKs6_0ljpKSwikvA69TGf1_WSWxuK84Lx6do8gti9WUThUViWxtX-0WfWbeo3YVsjZCH-m100WGPvuR5IioS4WwsTA-UPip3UxzKwsFX_fhLeqVikKC6qZEz_rPXnolebwAz7TzcBaeQBz44q0N2sy2oyXj6vYu029jnOZueIWOY"
+            images: [
+                '/images/projects/fdi-islamabad-site-overview.webp',
+                '/images/projects/fdi-islamabad-bess-units.webp',
+                '/images/projects/fdi-islamabad-lt-panel.webp'
+            ],
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOhBu-R2EEGPUXda-fEwQYgj9lY3Ga_OzaBkEGWba_BTTY6rnhhMGSiwvWZw8T9l2piJi11q3h-b-BabuKx6MUr1KoJadJmUHOKs6_0ljpKSwikvA69TGf1_WSWxuK84Lx6do8gti9WUThUViWxtX-0WfWbeo3YVsjZCH-m100WGPvuR5IioS4WwsTA-UPip3UxzKwsFX_fhLeqVikKC6qZEz_rPXnolebwAz7TzcBaeQBz44q0N2sy2oyXj6vYu029jnOZueIWOY=w800-rj-l72"
         },
         {
             id: 6,
@@ -89,7 +155,16 @@ const Projects = () => {
                 { icon: "battery_charging_full", value: "430kWh", label: "BESS" },
                 { icon: "calendar_month", value: "6 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBMyyYXsKvXBQuPPKHGLDLiNlACgN9ZnOsCMHDaTmJZHlAF2v2UfXYUshLK4Q4sS6TELvUVH9qJSd_xC6G6_trIlp5ExmcZxN7dhQEPFUm_KYDzL4PlmCIjGuXx8LnYDB1IQ16DZyqeNKIyWXRXxR0hv3SiTu2ehQqyLYsjkk2hnVBWiAnAiS2OorPzPho7EnSQxOVXXcUbh3PMJSyeQCjDamlzyvuKw3ovoT55SA8RuW_aI06KY4t6vhHm_uiuKJVEZyVqCfzCeyY"
+            images: [
+                '/images/projects/manga-mandi-inverters.webp',
+                '/images/projects/manga-mandi-bess-units.webp',
+                '/images/projects/manga-mandi-bess-lt-panel.webp',
+                '/images/projects/manga-mandi-site-yard.webp',
+                '/images/projects/manga-mandi-inverter-canopy.webp',
+                '/images/projects/manga-mandi-bess-pair.webp',
+                '/images/projects/manga-mandi-bess-angle.webp'
+            ],
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBMyyYXsKvXBQuPPKHGLDLiNlACgN9ZnOsCMHDaTmJZHlAF2v2UfXYUshLK4Q4sS6TELvUVH9qJSd_xC6G6_trIlp5ExmcZxN7dhQEPFUm_KYDzL4PlmCIjGuXx8LnYDB1IQ16DZyqeNKIyWXRXxR0hv3SiTu2ehQqyLYsjkk2hnVBWiAnAiS2OorPzPho7EnSQxOVXXcUbh3PMJSyeQCjDamlzyvuKw3ovoT55SA8RuW_aI06KY4t6vhHm_uiuKJVEZyVqCfzCeyY=w800-rj-l72"
         },
         {
             id: 7,
@@ -103,7 +178,7 @@ const Projects = () => {
                 { icon: "battery_charging_full", value: "215kWh", label: "BESS" },
                 { icon: "calendar_month", value: "6 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhjCnjS275j3VLTaRIfxqRNzHqQd0KXXJiSOLNgr0EIAiX-_0un7zjTgF_XPhETXfpeRmtGXbQvrARZ0mCWwTpisLAjPibVoW8MrwbLv_7xJo7JdUx8JEZC-RHHd2CKTpkepnq4-k8Rt9qBaQ082M_gFqsaUBfB90XLKEi3EPCk06oekBNtdi9YVS9JCiSAbV_4acU7lM4r8F3MkEHflYXqADUCHy6HtFJhXP3JznumQqpL2o-cicQp11nydbUeEOtXunuxx6ytfI"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhjCnjS275j3VLTaRIfxqRNzHqQd0KXXJiSOLNgr0EIAiX-_0un7zjTgF_XPhETXfpeRmtGXbQvrARZ0mCWwTpisLAjPibVoW8MrwbLv_7xJo7JdUx8JEZC-RHHd2CKTpkepnq4-k8Rt9qBaQ082M_gFqsaUBfB90XLKEi3EPCk06oekBNtdi9YVS9JCiSAbV_4acU7lM4r8F3MkEHflYXqADUCHy6HtFJhXP3JznumQqpL2o-cicQp11nydbUeEOtXunuxx6ytfI=w800-rj-l72"
         },
         {
             id: 8,
@@ -131,7 +206,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "JA 610W", label: "Modules" },
                 { icon: "engineering", value: "EPC", label: "Model" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBMX_V6PEFJkd3ypV5NptbA3F6dU1edS5eftjVez8lhSGzzKhhxVjgNbqrBFzwdiv-oAjcCd98SvZPhsK3tF5zA9T8PFhmgvhQiUiLv7LBnHyj1ULUFfH0P6Ymk2dpaWCEZbluIe89I08xbDyE4RmGdRCPW3MvbqWy2nX9qxXBb29muyo2nnAS-MvYTC3fyk5WwftCbwt8pGncX-lBvLGkXE3hki7sD6feDSZSdPHsl1oiTExWM0KpOTNywuxqhG0Q4JCL4vn5SI0I"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBMX_V6PEFJkd3ypV5NptbA3F6dU1edS5eftjVez8lhSGzzKhhxVjgNbqrBFzwdiv-oAjcCd98SvZPhsK3tF5zA9T8PFhmgvhQiUiLv7LBnHyj1ULUFfH0P6Ymk2dpaWCEZbluIe89I08xbDyE4RmGdRCPW3MvbqWy2nX9qxXBb29muyo2nnAS-MvYTC3fyk5WwftCbwt8pGncX-lBvLGkXE3hki7sD6feDSZSdPHsl1oiTExWM0KpOTNywuxqhG0Q4JCL4vn5SI0I=w800-rj-l72"
         },
         {
             id: 10,
@@ -145,7 +220,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Jinko 585W", label: "Modules" },
                 { icon: "calendar_month", value: "2 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBFcm3jtZrodSHMcgFctyjV5tvsqJKSEdsl5JQFd-nrHEYZA-66MyLhwr4Ku3Qw2q1s226g_Bqj_znV-nUOLR26DXWJD8neCStUpp7EmDsiYlNCTyOsoXeMl2f6zNamAf8k1_xDK3ztN39GslIHmpl28ahzinuoxfvSqESyQofAmRW8ysu7ry4djqlAmQ6C0YUmL2ej4kAVEs4xE6eB0M29Uwv_NNEKB3WaH_KmMTwLk2R6JhGxHRG50fIDqvkbEKiVAG1Jth2lLC4"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBFcm3jtZrodSHMcgFctyjV5tvsqJKSEdsl5JQFd-nrHEYZA-66MyLhwr4Ku3Qw2q1s226g_Bqj_znV-nUOLR26DXWJD8neCStUpp7EmDsiYlNCTyOsoXeMl2f6zNamAf8k1_xDK3ztN39GslIHmpl28ahzinuoxfvSqESyQofAmRW8ysu7ry4djqlAmQ6C0YUmL2ej4kAVEs4xE6eB0M29Uwv_NNEKB3WaH_KmMTwLk2R6JhGxHRG50fIDqvkbEKiVAG1Jth2lLC4=w800-rj-l72"
         },
         {
             id: 11,
@@ -159,7 +234,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Jinko 585W", label: "Modules" },
                 { icon: "shield", value: "Defense", label: "Sector" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw=w800-rj-l72"
         },
         {
             id: 12,
@@ -173,7 +248,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Jinko 585W", label: "Modules" },
                 { icon: "factory", value: "Industrial", label: "Sector" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqTINHBRuPWhG59iuN5sIj-np-MuD8-CTykJFDPO1h9zomLsx4vHCh6xUZlGCI1RH561ANtJdPooA4r2Lzgsvui5sTN6fadj1h2z3zERCmdTZvHXAEs1NYMJZJvSOupGRJ8esDB-ikjkAFPrjlosMTTwQxHlB7SZrFbVxFxgWIr2yx878ZTsn8JzkrF8tAttsMvm-oA7IqaMMgUYJJ45q4TRo3Hx5M4HR_QRpUo5q-6iL9K4914xW_req7Xu46_xZ-JlpYx8Gd8nk"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqTINHBRuPWhG59iuN5sIj-np-MuD8-CTykJFDPO1h9zomLsx4vHCh6xUZlGCI1RH561ANtJdPooA4r2Lzgsvui5sTN6fadj1h2z3zERCmdTZvHXAEs1NYMJZJvSOupGRJ8esDB-ikjkAFPrjlosMTTwQxHlB7SZrFbVxFxgWIr2yx878ZTsn8JzkrF8tAttsMvm-oA7IqaMMgUYJJ45q4TRo3Hx5M4HR_QRpUo5q-6iL9K4914xW_req7Xu46_xZ-JlpYx8Gd8nk=w800-rj-l72"
         },
         {
             id: 13,
@@ -187,7 +262,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Jinko 585W", label: "Modules" },
                 { icon: "calendar_month", value: "5 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg=w800-rj-l72"
         },
         {
             id: 14,
@@ -201,7 +276,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Jinko 585W", label: "Modules" },
                 { icon: "factory", value: "Textile", label: "Sector" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOhBu-R2EEGPUXda-fEwQYgj9lY3Ga_OzaBkEGWba_BTTY6rnhhMGSiwvWZw8T9l2piJi11q3h-b-BabuKx6MUr1KoJadJmUHOKs6_0ljpKSwikvA69TGf1_WSWxuK84Lx6do8gti9WUThUViWxtX-0WfWbeo3YVsjZCH-m100WGPvuR5IioS4WwsTA-UPip3UxzKwsFX_fhLeqVikKC6qZEz_rPXnolebwAz7TzcBaeQBz44q0N2sy2oyXj6vYu029jnOZueIWOY"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOhBu-R2EEGPUXda-fEwQYgj9lY3Ga_OzaBkEGWba_BTTY6rnhhMGSiwvWZw8T9l2piJi11q3h-b-BabuKx6MUr1KoJadJmUHOKs6_0ljpKSwikvA69TGf1_WSWxuK84Lx6do8gti9WUThUViWxtX-0WfWbeo3YVsjZCH-m100WGPvuR5IioS4WwsTA-UPip3UxzKwsFX_fhLeqVikKC6qZEz_rPXnolebwAz7TzcBaeQBz44q0N2sy2oyXj6vYu029jnOZueIWOY=w800-rj-l72"
         },
         {
             id: 15,
@@ -215,7 +290,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Jinko 585W", label: "Modules" },
                 { icon: "local_hospital", value: "Hospital", label: "Sector" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBMyyYXsKvXBQuPPKHGLDLiNlACgN9ZnOsCMHDaTmJZHlAF2v2UfXYUshLK4Q4sS6TELvUVH9qJSd_xC6G6_trIlp5ExmcZxN7dhQEPFUm_KYDzL4PlmCIjGuXx8LnYDB1IQ16DZyqeNKIyWXRXxR0hv3SiTu2ehQqyLYsjkk2hnVBWiAnAiS2OorPzPho7EnSQxOVXXcUbh3PMJSyeQCjDamlzyvuKw3ovoT55SA8RuW_aI06KY4t6vhHm_uiuKJVEZyVqCfzCeyY"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBMyyYXsKvXBQuPPKHGLDLiNlACgN9ZnOsCMHDaTmJZHlAF2v2UfXYUshLK4Q4sS6TELvUVH9qJSd_xC6G6_trIlp5ExmcZxN7dhQEPFUm_KYDzL4PlmCIjGuXx8LnYDB1IQ16DZyqeNKIyWXRXxR0hv3SiTu2ehQqyLYsjkk2hnVBWiAnAiS2OorPzPho7EnSQxOVXXcUbh3PMJSyeQCjDamlzyvuKw3ovoT55SA8RuW_aI06KY4t6vhHm_uiuKJVEZyVqCfzCeyY=w800-rj-l72"
         },
         {
             id: 16,
@@ -229,7 +304,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Canadian", label: "Modules" },
                 { icon: "local_hospital", value: "Hospital", label: "Sector" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhjCnjS275j3VLTaRIfxqRNzHqQd0KXXJiSOLNgr0EIAiX-_0un7zjTgF_XPhETXfpeRmtGXbQvrARZ0mCWwTpisLAjPibVoW8MrwbLv_7xJo7JdUx8JEZC-RHHd2CKTpkepnq4-k8Rt9qBaQ082M_gFqsaUBfB90XLKEi3EPCk06oekBNtdi9YVS9JCiSAbV_4acU7lM4r8F3MkEHflYXqADUCHy6HtFJhXP3JznumQqpL2o-cicQp11nydbUeEOtXunuxx6ytfI"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhjCnjS275j3VLTaRIfxqRNzHqQd0KXXJiSOLNgr0EIAiX-_0un7zjTgF_XPhETXfpeRmtGXbQvrARZ0mCWwTpisLAjPibVoW8MrwbLv_7xJo7JdUx8JEZC-RHHd2CKTpkepnq4-k8Rt9qBaQ082M_gFqsaUBfB90XLKEi3EPCk06oekBNtdi9YVS9JCiSAbV_4acU7lM4r8F3MkEHflYXqADUCHy6HtFJhXP3JznumQqpL2o-cicQp11nydbUeEOtXunuxx6ytfI=w800-rj-l72"
         },
         {
             id: 17,
@@ -243,7 +318,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Canadian", label: "Modules" },
                 { icon: "calendar_month", value: "9 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw=w800-rj-l72"
         },
         {
             id: 18,
@@ -257,7 +332,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Canadian", label: "Modules" },
                 { icon: "local_hospital", value: "Hospital", label: "Sector" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDthetthFg3rPLhaPMWLASyF3JDdI3jYXnFvtMkXbQWLa9WyrX-i_MhU7fcAj5wTiuvdVGh1hts771_NjIgGt35APW6sAeZMe29wxprECvwoLKoqu62NhAPGKgCTgL5g6FjIEhJcCBjtw_RyH8KVoyuN7wyKzzAYsOoHrfoOx3fD82m-5Jm9NAjvAPscO1gsnS97jS4xb3_PIeHl-FHl0HyXG4T-79qedaMtvA7jD--N0c5CKr54dzExpVbnGB4okFlNsUarNcrMtw"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDthetthFg3rPLhaPMWLASyF3JDdI3jYXnFvtMkXbQWLa9WyrX-i_MhU7fcAj5wTiuvdVGh1hts771_NjIgGt35APW6sAeZMe29wxprECvwoLKoqu62NhAPGKgCTgL5g6FjIEhJcCBjtw_RyH8KVoyuN7wyKzzAYsOoHrfoOx3fD82m-5Jm9NAjvAPscO1gsnS97jS4xb3_PIeHl-FHl0HyXG4T-79qedaMtvA7jD--N0c5CKr54dzExpVbnGB4okFlNsUarNcrMtw=w800-rj-l72"
         },
         {
             id: 19,
@@ -271,7 +346,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Canadian", label: "Modules" },
                 { icon: "calendar_month", value: "4 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg=w800-rj-l72"
         },
         {
             id: 20,
@@ -285,7 +360,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Canadian", label: "Modules" },
                 { icon: "calendar_month", value: "3 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOhBu-R2EEGPUXda-fEwQYgj9lY3Ga_OzaBkEGWba_BTTY6rnhhMGSiwvWZw8T9l2piJi11q3h-b-BabuKx6MUr1KoJadJmUHOKs6_0ljpKSwikvA69TGf1_WSWxuK84Lx6do8gti9WUThUViWxtX-0WfWbeo3YVsjZCH-m100WGPvuR5IioS4WwsTA-UPip3UxzKwsFX_fhLeqVikKC6qZEz_rPXnolebwAz7TzcBaeQBz44q0N2sy2oyXj6vYu029jnOZueIWOY"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOhBu-R2EEGPUXda-fEwQYgj9lY3Ga_OzaBkEGWba_BTTY6rnhhMGSiwvWZw8T9l2piJi11q3h-b-BabuKx6MUr1KoJadJmUHOKs6_0ljpKSwikvA69TGf1_WSWxuK84Lx6do8gti9WUThUViWxtX-0WfWbeo3YVsjZCH-m100WGPvuR5IioS4WwsTA-UPip3UxzKwsFX_fhLeqVikKC6qZEz_rPXnolebwAz7TzcBaeQBz44q0N2sy2oyXj6vYu029jnOZueIWOY=w800-rj-l72"
         },
         {
             id: 21,
@@ -298,7 +373,7 @@ const Projects = () => {
                 { icon: "bolt", value: "240kW", label: "Power" },
                 { icon: "electric_car", value: "DC Fast Charger", label: "Type" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCEdECVrMnuNaEkWcqw_pt0loqlkrS2Hygc-I1-0_sfdatB9_dYgHt4Z2aZLJGeYQFdoIwu-qQ1UhquHM-rKkgIudl1zeR38UVeKqSgJw1hYo8B_-mtlOA8Y6Rapt9RQYI93gdcH-dS6Mz_Yr84tl9fp0r_FJxPh0xBo0igY9JX9jScyz9gODlC6GQhaWU-rvglqIXEgAYgDr7gvb765aCsZLn6poib_xfnBU7cOyIDpElvdgWcPlsbepWvYnzSP17sLqbBvwBUrqM"
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCEdECVrMnuNaEkWcqw_pt0loqlkrS2Hygc-I1-0_sfdatB9_dYgHt4Z2aZLJGeYQFdoIwu-qQ1UhquHM-rKkgIudl1zeR38UVeKqSgJw1hYo8B_-mtlOA8Y6Rapt9RQYI93gdcH-dS6Mz_Yr84tl9fp0r_FJxPh0xBo0igY9JX9jScyz9gODlC6GQhaWU-rvglqIXEgAYgDr7gvb765aCsZLn6poib_xfnBU7cOyIDpElvdgWcPlsbepWvYnzSP17sLqbBvwBUrqM=w800-rj-l72"
         },
         {
             id: 22,
@@ -311,7 +386,14 @@ const Projects = () => {
                 { icon: "bolt", value: "240kW", label: "Power" },
                 { icon: "electric_car", value: "DC Fast Charger", label: "Type" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAG0sChLVrApGYY4BX8rG4HYtJiWQaB9ekZtzOlsr5_G96t_mWr4Lu54gSnLJLwBn6pw_RFIsW2SHbJ4vi84UxB-w8hBXzrlghPYWFvTAQMuqT2JzBNgldMUIPSvA05pJHJxkaSCj0c5rZkHszwMG6SNzYzwrWomSnA-gEl4JlWPjKsKmp-gbjAGYiiEvDOTErtiajF7Kc5cL8QZ2pKvySErjzJQonL10s__5NdGqx009anyLwl-74o6JeU_fRsXCrBn249qG1mqU4"
+            images: [
+                '/images/projects/kallar-kahar-charger-closeup.webp',
+                '/images/projects/kallar-kahar-charger-and-cabinet.webp',
+                '/images/projects/kallar-kahar-charging-bays.webp',
+                '/images/projects/kallar-kahar-power-cabinet.webp',
+                '/images/projects/kallar-kahar-power-cabinet-front.webp'
+            ],
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAG0sChLVrApGYY4BX8rG4HYtJiWQaB9ekZtzOlsr5_G96t_mWr4Lu54gSnLJLwBn6pw_RFIsW2SHbJ4vi84UxB-w8hBXzrlghPYWFvTAQMuqT2JzBNgldMUIPSvA05pJHJxkaSCj0c5rZkHszwMG6SNzYzwrWomSnA-gEl4JlWPjKsKmp-gbjAGYiiEvDOTErtiajF7Kc5cL8QZ2pKvySErjzJQonL10s__5NdGqx009anyLwl-74o6JeU_fRsXCrBn249qG1mqU4=w800-rj-l72"
         },
         {
             id: 23,
@@ -324,7 +406,14 @@ const Projects = () => {
                 { icon: "bolt", value: "240kW", label: "Power" },
                 { icon: "electric_car", value: "DC Fast Charger", label: "Type" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCEdECVrMnuNaEkWcqw_pt0loqlkrS2Hygc-I1-0_sfdatB9_dYgHt4Z2aZLJGeYQFdoIwu-qQ1UhquHM-rKkgIudl1zeR38UVeKqSgJw1hYo8B_-mtlOA8Y6Rapt9RQYI93gdcH-dS6Mz_Yr84tl9fp0r_FJxPh0xBo0igY9JX9jScyz9gODlC6GQhaWU-rvglqIXEgAYgDr7gvb765aCsZLn6poib_xfnBU7cOyIDpElvdgWcPlsbepWvYnzSP17sLqbBvwBUrqM"
+            images: [
+                '/images/projects/chakri-ev-bay-with-car.webp',
+                '/images/projects/chakri-ev-chargers-row.webp',
+                '/images/projects/chakri-ev-power-cabinet.webp',
+                '/images/projects/chakri-ev-charger-display.webp',
+                '/images/projects/chakri-ev-charger-dual-gun.webp'
+            ],
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCEdECVrMnuNaEkWcqw_pt0loqlkrS2Hygc-I1-0_sfdatB9_dYgHt4Z2aZLJGeYQFdoIwu-qQ1UhquHM-rKkgIudl1zeR38UVeKqSgJw1hYo8B_-mtlOA8Y6Rapt9RQYI93gdcH-dS6Mz_Yr84tl9fp0r_FJxPh0xBo0igY9JX9jScyz9gODlC6GQhaWU-rvglqIXEgAYgDr7gvb765aCsZLn6poib_xfnBU7cOyIDpElvdgWcPlsbepWvYnzSP17sLqbBvwBUrqM=w800-rj-l72"
         }
     ];
 
@@ -334,21 +423,12 @@ const Projects = () => {
 
     return (
         <div className="bg-background-light text-text-main font-display overflow-x-hidden selection:bg-secondary/30">
-            <Helmet>
-                <title>Solar & EV Projects in Pakistan | INDIGOST Case Studies</title>
-                <meta name="description" content="Explore our nationwide impact: 2.3MW PV solar installations, UNICEF-funded BESS projects, and motorway EV charging hubs across Pakistan." />
-                <link rel="canonical" href="https://indigost.com/projects" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://indigost.com/projects" />
-                <meta property="og:site_name" content="INDIGOST Group" />
-                <meta property="og:title" content="Solar & EV Projects in Pakistan | INDIGOST Case Studies" />
-                <meta property="og:description" content="Explore our nationwide impact: 2.3MW PV solar installations, UNICEF-funded BESS projects, and motorway EV charging hubs across Pakistan." />
-                <meta property="og:image" content="https://indigost.com/images/logo.png" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Solar & EV Projects in Pakistan | INDIGOST Case Studies" />
-                <meta name="twitter:description" content="Explore our nationwide impact: 2.3MW PV solar installations, UNICEF-funded BESS projects, and motorway EV charging hubs across Pakistan." />
-                <meta name="twitter:image" content="https://indigost.com/images/logo.png" />
-            </Helmet>
+            <Seo
+                title="Solar, BESS & EV Projects in Pakistan | INDIGOST"
+                description="A 2.3MWp UNICEF solar and battery programme, 2MW PAF plant, industrial solar and three operational M-2 EV hubs, from Karachi to Islamabad."
+                path="/projects"
+                schema={[webPageSchema({ name: 'INDIGOST projects', description: 'Solar, BESS and EV charging projects in Pakistan', path: '/projects' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }]), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'INDIGOST solar, BESS and EV charging projects in Pakistan', numberOfItems: projects.length, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, description: p.location + ' (' + p.date + ')' })) }]}
+            />
             <main className="flex flex-col w-full min-h-screen">
                 {/* Hero Section */}
                 <section className="relative w-full pt-0 pb-12 md:pt-0 md:pb-16 px-4 overflow-hidden bg-background-light">
@@ -356,7 +436,7 @@ const Projects = () => {
                     <div className="absolute -top-20 -right-20 w-96 h-96 bg-secondary/10 rounded-full blur-3xl animate-pulse"></div>
                     <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
                     <div className="layout-content-container max-w-[1280px] mx-auto flex flex-col items-center">
-                        <div className="w-full relative rounded-2xl overflow-hidden min-h-[480px] flex flex-col items-center justify-center text-center p-8 md:p-16 gap-8 bg-cover bg-center shadow-2xl shadow-primary/20" data-alt="Futuristic solar panel array with glowing connections" style={{ backgroundImage: 'linear-gradient(rgba(30, 27, 75, 0.85) 0%, rgba(30, 27, 75, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuA_Sg7rZYwkAM2teEBjqKA3P_RsJA48BH724ZKKqtyVIdQP2HT7iLaQO5EMFSZ4nvvrmS91R1IWOJULykZVk0GY037tuHtYW3JmNONbSN9mOigjATGtz7FfP2tykbsv_AFcJsPrln6X_RKdsICV8aN1JLM36X35-1r09b_HgLK_9cS8SbxjVVShYMaa3cSXDOHseYQf66FmcD_rwjxgYg2C-xkIZUdMXtWnbZK90Lj9VjhrwbowtxDP3eGFNOV2NV0siovSoosa3rA")' }}>
+                        <div className="w-full relative rounded-2xl overflow-hidden min-h-[480px] flex flex-col items-center justify-center text-center p-8 md:p-16 gap-8 bg-cover bg-center shadow-2xl shadow-primary/20" data-alt="Futuristic solar panel array with glowing connections" style={{ backgroundImage: 'linear-gradient(rgba(30, 27, 75, 0.85) 0%, rgba(30, 27, 75, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuA_Sg7rZYwkAM2teEBjqKA3P_RsJA48BH724ZKKqtyVIdQP2HT7iLaQO5EMFSZ4nvvrmS91R1IWOJULykZVk0GY037tuHtYW3JmNONbSN9mOigjATGtz7FfP2tykbsv_AFcJsPrln6X_RKdsICV8aN1JLM36X35-1r09b_HgLK_9cS8SbxjVVShYMaa3cSXDOHseYQf66FmcD_rwjxgYg2C-xkIZUdMXtWnbZK90Lj9VjhrwbowtxDP3eGFNOV2NV0siovSoosa3rA=w800-rj-l72")' }}>
                             <div className="flex flex-col gap-6 max-w-4xl z-10">
                                 <span className="text-secondary font-bold tracking-widest text-xs uppercase bg-deep-indigo/50 px-4 py-1.5 rounded-full w-fit mx-auto backdrop-blur-sm border border-secondary/30 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
                                     UNICEF-Funded Project
@@ -395,15 +475,22 @@ const Projects = () => {
                     <div className="max-w-[1280px] mx-auto">
                         <div className="grid grid-cols-1 gap-12">
                             {filteredProjects.map((project) => (
-                                <div key={project.id} className="flex flex-col md:flex-row gap-8 bg-background-light rounded-2xl overflow-hidden border border-indigo-100 hover:shadow-xl transition-all duration-300 group">
+                                <div key={project.id} className="cv-card flex flex-col md:flex-row gap-8 bg-background-light rounded-2xl overflow-hidden border border-indigo-100 hover:shadow-xl transition-all duration-300 group">
                                     {/* Image Section */}
                                     <div className="w-full md:w-2/5 relative overflow-hidden min-h-[300px]">
-                                        <div
-                                            role="img"
-                                            aria-label={project.title}
-                                            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                                            style={{ backgroundImage: `url("${project.image}")` }}
-                                        ></div>
+                                        {project.images ? (
+                                            <ProjectSlider images={project.images} title={project.title} />
+                                        ) : (
+                                            <img
+                                                src={project.image}
+                                                alt={project.title}
+                                                width="800"
+                                                height="600"
+                                                loading="lazy"
+                                                decoding="async"
+                                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                            />
+                                        )}
                                         <div className="absolute top-4 left-4">
                                             <span className="bg-white/90 backdrop-blur-md text-deep-indigo px-3 py-1 rounded-full text-xs font-bold border border-indigo-100 shadow-sm">
                                                 {project.category}

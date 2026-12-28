@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { CITIES } from '../seo/cities';
 
 // TODO: replace each `url` with INDIGOST's real profile link.
 const SOCIAL_LINKS = [
@@ -105,6 +106,12 @@ const Footer = () => {
                         </ul>
                     </div>
                 </div>
+                <nav aria-label="Areas we serve" className="border-t border-indigo-100 pt-6 pb-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-400">Solar &amp; EV in</span>
+                    {CITIES.map((c) => (
+                        <Link key={c.slug} className="text-gray-500 hover:text-primary text-sm transition-colors" to={`/solar-company-${c.slug}`}>{c.name}</Link>
+                    ))}
+                </nav>
                 <div className="border-t border-indigo-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
                     <p className="text-gray-400 text-sm">© {new Date().getFullYear()} INDIGOST Group Pakistan. All rights reserved.</p>
                     <div className="flex gap-6">

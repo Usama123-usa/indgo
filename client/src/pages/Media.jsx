@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
+import { webPageSchema, breadcrumbSchema } from '../seo/schemas';
 
 const Media = () => {
     const [playingVideo, setPlayingVideo] = useState(null);
@@ -106,21 +107,12 @@ const Media = () => {
 
     return (
         <div className="bg-background-light text-text-main font-display overflow-x-hidden selection:bg-accent selection:text-white dark:bg-background-dark dark:text-white">
-            <Helmet>
-                <title>Media & News | INDIGOST Group Green Energy Updates</title>
-                <meta name="description" content="Latest photos and news from INDIGOST Group. See our EV charging inaugurations, presidential site inspections, and infrastructure milestones in Pakistan." />
-                <link rel="canonical" href="https://indigost.com/media" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://indigost.com/media" />
-                <meta property="og:site_name" content="INDIGOST Group" />
-                <meta property="og:title" content="Media & News | INDIGOST Group Green Energy Updates" />
-                <meta property="og:description" content="Latest photos and news from INDIGOST Group. See our EV charging inaugurations, presidential site inspections, and infrastructure milestones in Pakistan." />
-                <meta property="og:image" content="https://indigost.com/images/logo.png" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Media & News | INDIGOST Group Green Energy Updates" />
-                <meta name="twitter:description" content="Latest photos and news from INDIGOST Group. See our EV charging inaugurations, presidential site inspections, and infrastructure milestones in Pakistan." />
-                <meta name="twitter:image" content="https://indigost.com/images/logo.png" />
-            </Helmet>
+            <Seo
+                title="Media & News | INDIGOST Group Green Energy Updates"
+                description="Photos and news from INDIGOST Group: EV charging inaugurations, site inspections and infrastructure milestones in Pakistan."
+                path="/media"
+                schema={[webPageSchema({ name: 'Media and news', description: 'INDIGOST media and news', path: '/media' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Media', path: '/media' }])]}
+            />
             <main className="w-full">
                 <section className="relative w-full overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-r from-background-light via-white to-background-light dark:from-background-dark dark:via-surface-dark dark:to-background-dark opacity-90 z-0"></div>

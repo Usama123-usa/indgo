@@ -1,45 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../seo/Seo';
+import { breadcrumbSchema, serviceSchema } from '../seo/schemas';
 
 const Services = () => {
     return (
         <div className="bg-background-light font-display text-text-main antialiased overflow-x-hidden relative">
-            <Helmet>
-                <title>Solar & EV Services in Pakistan | INDIGOST Group</title>
-                <meta name="description" content="Explore our comprehensive energy services: EV station installation, industrial solar integration, and 24/7 smart maintenance for BESS and PV systems in Pakistan." />
-                <link rel="canonical" href="https://indigost.com/services" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://indigost.com/services" />
-                <meta property="og:site_name" content="INDIGOST Group" />
-                <meta property="og:title" content="Solar & EV Services in Pakistan | INDIGOST Group" />
-                <meta property="og:description" content="Explore our comprehensive energy services: EV station installation, industrial solar integration, and 24/7 smart maintenance for BESS and PV systems in Pakistan." />
-                <meta property="og:image" content="https://indigost.com/images/logo.png" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Solar & EV Services in Pakistan | INDIGOST Group" />
-                <meta name="twitter:description" content="Explore our comprehensive energy services: EV station installation, industrial solar integration, and 24/7 smart maintenance for BESS and PV systems in Pakistan." />
-                <meta name="twitter:image" content="https://indigost.com/images/logo.png" />
-                <script type="application/ld+json">{JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "Service",
-                    "serviceType": "Energy Infrastructure",
-                    "provider": {
-                        "@type": "Organization",
-                        "name": "INDIGOST Group",
-                        "url": "https://indigost.com"
-                    },
-                    "hasOfferCatalog": {
-                        "@type": "OfferCatalog",
-                        "name": "Energy Services",
-                        "itemListElement": [
-                            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "EV Charging Station Installation" } },
-                            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Industrial Solar Integration" } },
-                            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Smart Maintenance for BESS and PV Systems" } }
-                        ]
-                    },
-                    "areaServed": { "@type": "Country", "name": "Pakistan" }
-                })}</script>
-            </Helmet>
+            <Seo
+                title="Solar, BESS & EV Charging Services in Pakistan | INDIGOST"
+                description="EV charging installation, industrial solar EPC, battery storage (BESS) and 24/7 maintenance across Pakistan, from Karachi to Islamabad."
+                path="/services"
+                schema={[serviceSchema({ name: 'Solar EPC, BESS and EV charging services', description: 'EV charging installation, industrial solar EPC, battery storage and maintenance across Pakistan', path: '/services' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])]}
+            />
             <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                 <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px]"></div>
                 <div className="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[120px]"></div>
@@ -51,7 +23,7 @@ const Services = () => {
                         <div className="flex flex-col gap-6 order-2 lg:order-1">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 text-secondary-bright w-fit border border-secondary/20">
                                 <span className="material-symbols-outlined text-[16px]">verified</span>
-                                <span className="text-xs font-bold uppercase tracking-wider">Premium EV & Solar Solutions</span>
+                                <span className="text-xs font-bold uppercase tracking-wider">Premium EV, Solar & BESS Solutions</span>
                             </div>
                             <h1 className="text-4xl lg:text-6xl font-bold leading-tight tracking-tight text-text-main">
                                 Powering Pakistan's <br />
@@ -73,7 +45,7 @@ const Services = () => {
                         <div className="order-1 lg:order-2 relative group">
                             <div className="absolute inset-0 bg-gradient-to-tr from-secondary/20 to-primary/20 rounded-2xl blur-2xl -z-10 group-hover:blur-3xl transition-all duration-700"></div>
                             <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-white/60">
-                                <img alt="Solar panels and clean energy" className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR2uiixiOgsrBo3WelLFeZbl8-ePx-ZkUvzmzMHCBHyg-YrfJ_tx2kTq6d-cp6YxwSVjcka-n3RtHCo-7_RvGWjKBIICHPPXXyaQLttwRPGMZd5DETIeNLxoull0GhCyH9tJzrp2WCCxcCEe3-E93Dwl3Z_AT1hiLLZgkNEf52PZLegO5SAdqbYnarBtoDaW3yAfkVHrkwOUlSOUYMJ1hkQPh27M10ZrZL38IGBqBBDblgHviu9dtSeomx4hQM-VKjGbcCHnpWjAU" width="640" height="480" loading="lazy" decoding="async" />
+                                <img alt="Solar panels and clean energy" className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR2uiixiOgsrBo3WelLFeZbl8-ePx-ZkUvzmzMHCBHyg-YrfJ_tx2kTq6d-cp6YxwSVjcka-n3RtHCo-7_RvGWjKBIICHPPXXyaQLttwRPGMZd5DETIeNLxoull0GhCyH9tJzrp2WCCxcCEe3-E93Dwl3Z_AT1hiLLZgkNEf52PZLegO5SAdqbYnarBtoDaW3yAfkVHrkwOUlSOUYMJ1hkQPh27M10ZrZL38IGBqBBDblgHviu9dtSeomx4hQM-VKjGbcCHnpWjAU=w800-rj-l72" width="640" height="480" loading="lazy" decoding="async" />
                                 <div className="absolute bottom-6 left-6 right-6 p-4 bg-white/20 backdrop-blur-md border border-white/30 rounded-xl text-white shadow-lg">
                                     <div className="flex items-center justify-between">
                                         <div>
@@ -210,7 +182,7 @@ const Services = () => {
                 <section className="w-full py-20 px-4">
                     <div className="max-w-[1280px] mx-auto relative rounded-3xl overflow-hidden shadow-2xl shadow-primary/20">
                         <div className="absolute inset-0 z-0">
-                            <img alt="Abstract blurred background" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA_o-Sutec4MkxHDIAh_-p8Ord0tWmzYyWVQ1Sd_f-ZqiXmpx8INQJTh1_a2lvvfltNs9hpR3vppMb166PsQiGnkEn-kr6OQopa6yBqqWCqhuBKNpHAYyRZxdEhTsye0yIMNAetMtp1FxiC-KpNs_N_jIpddK1sXs1gkwbyENt0FkrZXngahz54JJvsN9ga4N8lJbs3pScyZ27UgRjWhzRXVp94U6PXu-XpL_eKWZayWtJTtw8Be6cbKSQO4MWthu4Oy3h2ym4yL8" width="1280" height="720" loading="lazy" decoding="async" />
+                            <img alt="Abstract blurred background" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA_o-Sutec4MkxHDIAh_-p8Ord0tWmzYyWVQ1Sd_f-ZqiXmpx8INQJTh1_a2lvvfltNs9hpR3vppMb166PsQiGnkEn-kr6OQopa6yBqqWCqhuBKNpHAYyRZxdEhTsye0yIMNAetMtp1FxiC-KpNs_N_jIpddK1sXs1gkwbyENt0FkrZXngahz54JJvsN9ga4N8lJbs3pScyZ27UgRjWhzRXVp94U6PXu-XpL_eKWZayWtJTtw8Be6cbKSQO4MWthu4Oy3h2ym4yL8=w800-rj-l72" width="1280" height="720" loading="lazy" decoding="async" />
                             <div className="absolute inset-0 bg-background-dark/80 mix-blend-multiply"></div>
                             <div className="absolute inset-0 bg-gradient-to-r from-background-dark/95 via-primary/80 to-secondary/70"></div>
                         </div>
