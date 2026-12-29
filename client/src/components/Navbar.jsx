@@ -1,60 +1,56 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+
+const LINKS = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/products', 'Products'], ['/projects', 'Projects'], ['/media', 'Media'], ['/contact', 'Contact']];
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const close = () => setIsMenuOpen(false);
 
-    // Common styling for nav links
-    const getLinkClasses = ({ isActive }) =>
-        `relative text-sm font-medium transition-all duration-300 py-2 ${isActive ? 'text-primary' : 'text-gray-500 hover:text-primary'
-        } after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-primary after:transform after:scale-x-0 after:transition-transform after:duration-300 ${isActive ? 'after:scale-x-100' : 'hover:after:scale-x-100'}`;
+    useEffect(() => {
+        if (!isMenuOpen) return undefined;
+        const onKey = (e) => e.key === 'Escape' && close();
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    }, [isMenuOpen]);
+
+    const linkClasses = ({ isActive }) =>
+        `border-b-2 py-2 text-sm font-medium transition-colors ${isActive ? 'border-secondary text-primary' : 'border-transparent text-gray-600 hover:text-primary'}`;
 
     return (
-        <nav className="fixed top-0 left-0 w-full z-50 glass-nav border-b border-indigo-100 transition-all duration-300 shadow-sm">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8">
-                <div className="flex items-center justify-between h-24">
-                    <Link to="/" className="flex items-center gap-3 group cursor-pointer">
-                        <img src="/images/logo.webp" alt="INDIGOST Logo" width="612" height="408" fetchPriority="high" decoding="async" className="h-[120px] w-auto transition-all" />
-                    </Link>
-                    <div className="hidden md:flex items-center gap-8">
-                        <NavLink to="/" className={getLinkClasses}>Home</NavLink>
-                        <NavLink to="/about" className={getLinkClasses}>About</NavLink>
-                        <NavLink to="/services" className={getLinkClasses}>Services</NavLink>
-                        <NavLink to="/products" className={getLinkClasses}>Products</NavLink>
-                        <NavLink to="/projects" className={getLinkClasses}>Projects</NavLink>
-                        <NavLink to="/media" className={getLinkClasses}>Media</NavLink>
-                        <NavLink to="/contact" className={getLinkClasses}>Contact</NavLink>
-                    </div>
-                    <div className="hidden md:flex">
-                        <Link to="/contact" className="relative group overflow-hidden bg-deep-indigo hover:bg-primary text-white text-sm font-medium py-2.5 px-6 rounded-lg transition-all shadow-lg shadow-indigo-900/20">
-                            <span className="relative z-10 flex items-center gap-2">
-                                Partner With Us
-                                <span className="material-symbols-outlined text-sm">handshake</span>
-                            </span>
-                        </Link>
-                    </div>
-                    <button className="md:hidden p-2 text-deep-indigo hover:text-primary" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                        <span className="material-symbols-outlined">menu</span>
-                    </button>
+        <nav aria-label="Main" className="fixed left-0 top-0 z-50 w-full border-b border-line bg-white">
+            <div className="wrap flex h-[72px] items-center justify-between gap-4 lg:h-20">
+                <Link to="/" className="flex shrink-0 items-center" onClick={close}>
+                    <img src="/images/logo-wordmark.webp" alt="INDIGOST home" width="394" height="48" fetchPriority="high" className="h-5 w-auto sm:h-6" />
+                </Link>
+                <div className="hidden items-center gap-7 lg:flex">
+                    {LINKS.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={linkClasses}>{label}</NavLink>)}
                 </div>
+                <Link to="/contact" className="btn btn-primary hidden !min-h-[44px] !py-2 lg:inline-flex">
+                    Partner With Us
+                    <span className="material-symbols-outlined" aria-hidden="true">handshake</span>
+                </Link>
+                <button
+                    type="button"
+                    className="flex size-11 items-center justify-center rounded-lg text-navy hover:bg-indigo-50 lg:hidden"
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={isMenuOpen}
+                    aria-controls="mobile-menu"
+                >
+                    <span className="material-symbols-outlined" aria-hidden="true">{isMenuOpen ? 'close' : 'menu'}</span>
+                </button>
             </div>
-            {/* Mobile Menu */}
             {isMenuOpen && (
-                <div className="md:hidden glass-nav absolute w-full h-screen overflow-y-auto border-b border-indigo-100 p-4">
-                    <div className="flex flex-col gap-4">
-                        <NavLink to="/" className={getLinkClasses} onClick={() => setIsMenuOpen(false)}>Home</NavLink>
-                        <NavLink to="/about" className={getLinkClasses} onClick={() => setIsMenuOpen(false)}>About</NavLink>
-                        <NavLink to="/services" className={getLinkClasses} onClick={() => setIsMenuOpen(false)}>Services</NavLink>
-                        <NavLink to="/products" className={getLinkClasses} onClick={() => setIsMenuOpen(false)}>Products</NavLink>
-                        <NavLink to="/projects" className={getLinkClasses} onClick={() => setIsMenuOpen(false)}>Projects</NavLink>
-                        <NavLink to="/media" className={getLinkClasses} onClick={() => setIsMenuOpen(false)}>Media</NavLink>
-                        <NavLink to="/contact" className={getLinkClasses} onClick={() => setIsMenuOpen(false)}>Contact</NavLink>
-                        <div className="mt-4 pt-4 border-t border-indigo-100/50">
-                            <Link to="/contact" className="flex items-center justify-center gap-2 bg-deep-indigo hover:bg-primary text-white text-sm font-medium py-3 px-6 rounded-lg transition-all shadow-lg shadow-indigo-900/10" onClick={() => setIsMenuOpen(false)}>
-                                Partner With Us
-                                <span className="material-symbols-outlined text-sm">handshake</span>
-                            </Link>
-                        </div>
+                <div id="mobile-menu" className="absolute left-0 top-full h-[calc(100dvh-72px)] w-full overflow-y-auto bg-white px-5 py-4 lg:hidden">
+                    <div className="flex flex-col">
+                        {LINKS.map(([to, label]) => (
+                            <NavLink key={to} to={to} end={to === '/'} onClick={close} className={({ isActive }) => `border-b border-line py-4 text-base font-medium ${isActive ? 'text-primary' : 'text-gray-700'}`}>{label}</NavLink>
+                        ))}
+                        <Link to="/contact" className="btn btn-primary mt-6" onClick={close}>
+                            Partner With Us
+                            <span className="material-symbols-outlined" aria-hidden="true">handshake</span>
+                        </Link>
                     </div>
                 </div>
             )}

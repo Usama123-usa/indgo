@@ -33,9 +33,10 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <div className="bg-background-light font-body text-text-dark overflow-x-hidden">
+      <div className="overflow-x-clip">
+        <a href="#main" className="sr-only z-[100] rounded-lg bg-white px-4 py-2 font-semibold text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
         <Navbar />
-        <main className="relative w-full min-h-screen flex flex-col pt-24">
+        <main id="main" className="relative flex min-h-screen w-full flex-col pt-[72px] lg:pt-20">
           <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />

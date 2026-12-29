@@ -1,23 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Seo from '../seo/Seo';
+import PageHero from '../components/PageHero';
 import { webPageSchema, breadcrumbSchema } from '../seo/schemas';
 
 const Media = () => {
-    const [playingVideo, setPlayingVideo] = useState(null);
-    const [currentSlide, setCurrentSlide] = useState(0);
-
-    const heroImages = [
-        "/images/HSP_3425.webp",
-        "/images/HSP_3426.webp",
-        "/images/HSP_3601.webp"
-    ];
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentSlide((prev) => (prev + 1) % heroImages.length);
-        }, 3000);
-        return () => clearInterval(interval);
-    }, [heroImages.length]);
+    const [active, setActive] = useState(null);
 
     const mediaItems = [
         {
@@ -106,106 +93,50 @@ const Media = () => {
     const filteredItems = mediaItems;
 
     return (
-        <div className="bg-background-light text-text-main font-display overflow-x-hidden selection:bg-accent selection:text-white dark:bg-background-dark dark:text-white">
+        <div>
             <Seo
                 title="Media & News | INDIGOST EV, Solar & BESS Updates"
                 description="Photos and news from INDIGOST Group: EV charging inaugurations, solar and BESS site inspections and infrastructure milestones in Pakistan."
                 path="/media"
                 schema={[webPageSchema({ name: 'Media and news', description: 'INDIGOST media and news', path: '/media' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Media', path: '/media' }])]}
             />
-            <main className="w-full">
-                <section className="relative w-full overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-background-light via-white to-background-light dark:from-background-dark dark:via-surface-dark dark:to-background-dark opacity-90 z-0"></div>
-                    <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-10 lg:pt-4 lg:pb-16">
-                        <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-indigo-900/20 group h-[450px]">
-                            {heroImages.map((img, index) => (
-                                <div
-                                    key={index}
-                                    className={`absolute inset-0 bg-cover bg-center transition-opacity duration-[1500ms] ease-in-out ${index === currentSlide ? 'opacity-100' : 'opacity-0'}`}
-                                    style={{ backgroundImage: `url("${img}")` }}
-                                ></div>
-                            ))}
-                            <div className="absolute inset-0 bg-gradient-to-t from-background-dark/95 via-background-dark/60 to-transparent"></div>
-                            <div className="relative h-full flex flex-col items-center justify-center text-center p-8 md:p-16 gap-6">
-                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 backdrop-blur-sm border border-accent/40 text-accent-light text-white text-xs font-medium uppercase tracking-wider mb-2">
-                                    <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                                    Powering Pakistan
+            <PageHero
+                eyebrow="Powering Pakistan"
+                title="Green Energy for a Cleaner Future"
+                text="Experience the future of sustainable mobility in Pakistan. Watch how our solar arrays power the next generation of EVs from Lahore to Karachi."
+                image="/images/HSP_3425.webp"
+            >
+                <button type="button" onClick={() => document.getElementById('media-gallery').scrollIntoView({ behavior: 'smooth' })} className="btn btn-accent">
+                    <span className="material-symbols-outlined" aria-hidden="true">grid_view</span>Explore Gallery
+                </button>
+            </PageHero>
+
+            <section id="media-gallery" className="section scroll-mt-16">
+                <div className="wrap grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {filteredItems.map(item => (
+                        <article key={item.id} className="card flex flex-col overflow-hidden !p-0">
+                            <button type="button" onClick={() => setActive(item)} aria-label={`Enlarge: ${item.title}`} className="block bg-indigo-50">
+                                <img src={item.src} alt={item.title} loading="lazy" decoding="async" className={`w-full ${item.id <= 3 ? 'aspect-[2/3] object-contain' : 'aspect-[4/3] object-cover'}`} />
+                            </button>
+                            <div className="flex-1 p-5">
+                                <div className="mb-3 flex flex-wrap gap-2">
+                                    <span className="tag">{item.category}</span>
+                                    {item.location && <span className="tag !bg-gray-100 !text-gray-700">{item.location}</span>}
                                 </div>
-                                <h1 className="text-white text-4xl md:text-6xl font-black leading-tight tracking-tight max-w-3xl">
-                                    Green Energy for a Cleaner Future
-                                </h1>
-                                <p className="text-indigo-100 text-lg md:text-xl max-w-2xl font-light">
-                                    Experience the future of sustainable mobility in Pakistan. Watch how our solar arrays power the next generation of EVs from Lahore to Karachi.
-                                </p>
-                                <button
-                                    onClick={() => document.getElementById('media-gallery').scrollIntoView({ behavior: 'smooth' })}
-                                    className="group mt-4 flex items-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 rounded-full pl-2 pr-6 py-2 transition-all duration-300 hover:border-accent"
-                                >
-                                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-accent text-white group-hover:scale-110 transition-transform shadow-lg shadow-accent/40">
-                                        <span className="material-symbols-outlined text-[20px]">grid_view</span>
-                                    </div>
-                                    <span className="text-white font-bold text-sm tracking-wide">Explore Gallery</span>
-                                </button>
+                                <h2 className="h3">{item.title}</h2>
+                                <p className="mt-2 text-sm leading-relaxed">{item.description}</p>
                             </div>
-                        </div>
-                    </div>
-                </section>
+                        </article>
+                    ))}
+                </div>
+            </section>
 
-
-
-                <section className="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-20">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {filteredItems.map(item => (
-                            <div key={item.id} className={`group relative rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500 hover:-translate-y-2 bg-white dark:bg-surface-dark border border-indigo-50 dark:border-indigo-900 ${item.id <= 3 ? 'aspect-[2/3]' : 'aspect-square'}`}>
-                                <div className="w-full h-full relative">
-                                    <div
-                                        role="img"
-                                        aria-label={item.title}
-                                        className={`absolute inset-0 bg-center transition-transform duration-700 group-hover:scale-105 ${item.id <= 3 ? 'bg-contain bg-no-repeat bg-background-dark/5 shadow-inner' : 'bg-cover'}`} style={{ backgroundImage: `url("${item.src}")` }}></div>
-                                    {/* Always-visible gradient + title */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                                    <div className="absolute bottom-0 left-0 right-0 p-5">
-                                        <div className="flex items-center gap-2 mb-2">
-                                            <span className="bg-accent px-2.5 py-1 rounded-full text-[10px] font-black text-white uppercase tracking-tighter">{item.category}</span>
-                                            <span className="text-white/80 text-xs font-medium backdrop-blur-md bg-white/10 px-2.5 py-1 rounded-full">{item.location}</span>
-                                        </div>
-                                        <h2 className="text-white text-lg md:text-xl font-black leading-tight mb-1">{item.title}</h2>
-                                        {/* Description visible on hover */}
-                                        <p className="text-white/80 text-sm line-clamp-2 font-light leading-relaxed max-h-0 overflow-hidden group-hover:max-h-20 transition-all duration-300">{item.description}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    {filteredItems.length === 0 && (
-                        <div className="flex flex-col items-center justify-center py-20 text-center opacity-70">
-                            <span className="material-symbols-outlined text-6xl text-indigo-200 mb-4">videocam_off</span>
-                            <h3 className="text-2xl font-bold text-deep-indigo">No media found</h3>
-                            <p className="text-gray-600">Try selecting a different category.</p>
-                        </div>
-                    )}
-                </section>
-            </main>
-
-            {playingVideo && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 animate-in fade-in duration-200" onClick={() => setPlayingVideo(null)}>
-                    <div className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
-                        <button onClick={() => setPlayingVideo(null)} className="absolute top-4 right-4 z-10 text-white/50 hover:text-white bg-black/50 hover:bg-red-500/80 rounded-full p-2 transition-all">
-                            <span className="material-symbols-outlined text-2xl">close</span>
-                        </button>
-                        <video
-                            src={playingVideo.src}
-                            poster={playingVideo.thumbnail}
-                            className="w-full h-full"
-                            controls
-                            autoPlay
-                            muted
-                            playsInline
-                        >
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
+            {active && (
+                <div role="dialog" aria-modal="true" aria-label={active.title} className="fixed inset-0 z-[1000] flex items-center justify-center bg-navy/90 p-4" onClick={() => setActive(null)} onKeyDown={(e) => e.key === 'Escape' && setActive(null)}>
+                    <button type="button" autoFocus onClick={() => setActive(null)} aria-label="Close" className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-lg bg-white text-navy">
+                        <span className="material-symbols-outlined" aria-hidden="true">close</span>
+                    </button>
+                    <img src={active.src} alt={active.title} className="max-h-[85vh] max-w-full rounded-xl object-contain" onClick={(e) => e.stopPropagation()} />
                 </div>
             )}
         </div>

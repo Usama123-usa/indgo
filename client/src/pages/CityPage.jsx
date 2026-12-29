@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import Seo from '../seo/Seo';
+import PageHero from '../components/PageHero';
 import FaqList from '../components/FaqList';
 import { getCity, CITIES } from '../seo/cities';
 import { PHONE_DISPLAY, EMAIL } from '../seo/config';
@@ -30,7 +31,7 @@ const CityPage = ({ slug: slugProp }) => {
     const nearCities = city.near.map((s) => CITIES.find((c) => c.slug === s)).filter(Boolean);
 
     return (
-        <div className="bg-background-light font-display text-text-main antialiased">
+        <div>
             <Seo
                 title={title}
                 description={description}
@@ -47,44 +48,40 @@ const CityPage = ({ slug: slugProp }) => {
                 ]}
             />
 
-            <section className="bg-deep-indigo text-white py-16 lg:py-24">
-                <div className="max-w-5xl mx-auto px-6 lg:px-8">
+            <PageHero
+                title={city.headline}
+                text={city.intro}
+                image="/images/projects/loralai-solar-array.webp"
+                top={
                     <nav aria-label="Breadcrumb" className="mb-6 text-sm text-indigo-200">
-                        <Link to="/" className="hover:text-white">Home</Link> <span aria-hidden="true">/</span>{' '}
-                        <Link to="/services" className="hover:text-white">Services</Link> <span aria-hidden="true">/</span>{' '}
-                        <span className="text-white">{city.name}</span>
+                        <Link to="/" className="inline-block py-1 hover:text-white">Home</Link> <span aria-hidden="true">/</span>{' '}
+                        <Link to="/services" className="inline-block py-1 hover:text-white">Services</Link> <span aria-hidden="true">/</span>{' '}
+                        <span className="text-white" aria-current="page">{city.name}</span>
                     </nav>
-                    <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">{city.headline}</h1>
-                    <p className="text-lg text-indigo-100 leading-relaxed max-w-3xl">{city.intro}</p>
-                    <div className="mt-8 flex flex-wrap gap-4">
-                        <Link to="/contact" className="rounded-full bg-accent px-7 py-3 font-bold text-white transition-transform hover:scale-105">
-                            Get a free quote
-                        </Link>
-                        <a href={`tel:${PHONE_DISPLAY.replace(/\s/g, '')}`} className="rounded-full border border-white/30 px-7 py-3 font-bold text-white hover:bg-white/10">
-                            Call {PHONE_DISPLAY}
-                        </a>
-                    </div>
-                </div>
-            </section>
+                }
+            >
+                <Link to="/contact" className="btn btn-accent">Get a free quote</Link>
+                <a href={`tel:${PHONE_DISPLAY.replace(/\s/g, '')}`} className="btn btn-on-dark">Call {PHONE_DISPLAY}</a>
+            </PageHero>
 
             <section className="py-10 bg-white border-b border-indigo-50">
-                <dl className="max-w-5xl mx-auto px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <dl className="wrap grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                     {[['Province', city.region], ['Local utility', city.utility], ['Office', city.office.replace(/^Our (nearest |\w+ )?offices? (is|are) (at|in) /i, '').replace(/\.$/, '')], ['Typical scope', 'Solar, BESS, EV charging']].map(([k, v]) => (
                         <div key={k}>
-                            <dt className="text-xs font-bold uppercase tracking-wider text-gray-400">{k}</dt>
+                            <dt className="text-xs font-bold uppercase tracking-wider text-gray-500">{k}</dt>
                             <dd className="mt-1 text-sm font-semibold text-deep-indigo">{v}</dd>
                         </div>
                     ))}
                 </dl>
             </section>
 
-            <section className="py-16 lg:py-20">
-                <div className="max-w-5xl mx-auto px-6 lg:px-8">
-                    <h2 className="text-3xl font-bold text-deep-indigo mb-8">What we build in {city.name}</h2>
-                    <div className="grid sm:grid-cols-2 gap-5">
+            <section className="section">
+                <div className="wrap">
+                    <h2 className="h2 mb-8">What we build in {city.name}</h2>
+                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                         {SERVICES.map(([icon, name, text]) => (
-                            <div key={name} className="rounded-2xl border border-indigo-100 bg-white p-6">
-                                <span className="material-symbols-outlined text-primary mb-3 block">{icon}</span>
+                            <div key={name} className="card">
+                                <span className="icon-tile mb-4"><span className="material-symbols-outlined" aria-hidden="true">{icon}</span></span>
                                 <h3 className="font-bold text-deep-indigo mb-1">{name}</h3>
                                 <p className="text-sm text-gray-500 leading-relaxed">{text}</p>
                             </div>
@@ -93,15 +90,15 @@ const CityPage = ({ slug: slugProp }) => {
                 </div>
             </section>
 
-            <section className="py-16 lg:py-20 bg-white">
-                <div className="max-w-5xl mx-auto px-6 lg:px-8">
-                    <h2 className="text-3xl font-bold text-deep-indigo mb-3">
+            <section className="section bg-white">
+                <div className="wrap">
+                    <h2 className="h2 mb-3">
                         {city.served === 'on-request' ? `Relevant INDIGOST projects for ${city.name} customers` : `Our projects in and around ${city.name}`}
                     </h2>
                     <p className="text-gray-500 mb-8">{city.office} {city.extra}</p>
                     <ul className="space-y-4">
                         {city.projects.map((p) => (
-                            <li key={p.name} className="rounded-2xl border border-indigo-100 bg-background-light/60 p-5">
+                            <li key={p.name} className="rounded-xl border border-line bg-background-light p-5">
                                 <h3 className="font-bold text-deep-indigo">{p.name}</h3>
                                 <p className="text-sm text-gray-500 mt-1">{p.detail}</p>
                             </li>
@@ -115,13 +112,13 @@ const CityPage = ({ slug: slugProp }) => {
 
             <FaqList items={faqs} heading={`${city.name} solar & EV questions`} />
 
-            <section className="py-16 bg-background-light">
-                <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center">
+            <section className="section bg-background-light">
+                <div className="wrap text-center">
                     <h2 className="text-2xl font-bold text-deep-indigo mb-3">Talk to the INDIGOST team</h2>
                     <p className="text-gray-500 mb-6">Call or WhatsApp {PHONE_DISPLAY}, or email {EMAIL}.</p>
                     <div className="flex flex-wrap justify-center gap-3">
                         {nearCities.map((c) => (
-                            <Link key={c.slug} to={`/solar-company-${c.slug}`} className="rounded-full border border-indigo-100 bg-white px-5 py-2 text-sm font-semibold text-deep-indigo hover:border-primary hover:text-primary">
+                            <Link key={c.slug} to={`/solar-company-${c.slug}`} className="btn btn-outline !min-h-[44px] !py-2">
                                 Solar in {c.name}
                             </Link>
                         ))}

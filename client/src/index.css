@@ -3,107 +3,50 @@
 @tailwind utilities;
 
 @layer base {
+  body { @apply bg-background-light font-body text-text-sub antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-navy; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #08a683; outline-offset: 2px; }
+  ::selection { background: #005393; color: #fff; }
 
-  /* Scrollbar Customization */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #eef2ff;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #6366f1;
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #4338ca;
-  }
-}
-
-@layer utilities {
-  .text-gradient {
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .perspective-container {
-    perspective: 1200px;
-  }
-
-  .product-card {
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, border-color 0.3s ease;
-    transform-style: preserve-3d;
-  }
-
-  .product-card:hover {
-    transform: translateY(-8px) scale(1.02);
-  }
-
-  .shine-overlay {
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
-    transform: skewX(-25deg);
-    transition: left 0.7s;
-    pointer-events: none;
-  }
-
-  .product-card:hover .shine-overlay {
-    left: 200%;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 }
 
 @layer components {
-  .glass-nav {
-    @apply bg-white/90 backdrop-blur-md;
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
+  /* Layout: one container width and one vertical rhythm on every page. */
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8; }
+  .section { @apply py-16 lg:py-24; }
 
-  .glass-panel {
-    background: rgba(30, 27, 75, 0.6);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  }
+  /* Type scale */
+  .h1 { @apply text-4xl font-bold leading-[1.12] sm:text-5xl lg:text-[3.5rem]; }
+  .h2 { @apply text-3xl font-bold leading-tight lg:text-4xl; }
+  .h3 { @apply text-lg font-semibold leading-snug; }
+  .lead { @apply text-base leading-relaxed text-text-sub lg:text-lg; }
+  .eyebrow { @apply mb-3 block text-xs font-semibold uppercase tracking-[0.14em] text-secondary; }
 
-  .glass-card-light {
-    background: rgba(255, 255, 255, 0.7);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-  }
+  /* One button shape, four variants */
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 py-3 text-center text-[0.9375rem] font-semibold leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn .material-symbols-outlined { @apply text-[20px]; }
+  .btn-primary { @apply bg-primary text-white hover:bg-primary-hover; }
+  .btn-accent { @apply bg-secondary text-white hover:bg-secondary-hover; }
+  .btn-outline { @apply border border-gray-300 bg-white text-navy hover:border-primary hover:text-primary; }
+  .btn-on-dark { @apply border border-white/40 text-white hover:bg-white/10; }
+  .btn-light { @apply bg-white text-navy hover:bg-indigo-50; }
 
-  .hero-gradient-overlay {
-    background: linear-gradient(105deg, rgba(30, 27, 75, 0.95) 0%, rgba(30, 27, 75, 0.7) 50%, rgba(16, 185, 129, 0.1) 100%);
-  }
+  /* One card */
+  .card { @apply rounded-2xl border border-line bg-white p-6 text-text-sub shadow-card; }
+  .icon-tile { @apply flex size-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-primary; }
+  .tag { @apply inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-primary; }
 
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
+  /* Forms */
+  .field { @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-text-main placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25; }
+  .field-label { @apply mb-2 block text-sm font-semibold text-navy; }
 
-  .no-scrollbar {
-    -ms-overflow-style: none;
-  }
-
-  @supports (scrollbar-width: none) {
-    .no-scrollbar {
-      scrollbar-width: none;
-    }
-  }
-
-  .slide-fade {
-    @apply transition-opacity duration-[1500ms] ease-in-out absolute inset-0 w-full h-full bg-cover bg-center;
-  }
+  .slide-fade { @apply absolute inset-0 h-full w-full bg-cover bg-center transition-opacity duration-1000 ease-in-out; }
 }
+
 /* Skip layout/paint of off-screen sections until the visitor scrolls near them (big win on long pages). */
 .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 .cv-card { content-visibility: auto; contain-intrinsic-size: auto 420px; }

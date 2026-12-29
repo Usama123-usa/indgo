@@ -126,7 +126,7 @@ const Chatbot = () => {
     };
 
     return (
-        <div className="fixed bottom-5 right-5 z-[60] font-body">
+        <div className="fixed bottom-4 right-4 z-[60] font-body">
             {isOpen && (
                 <div className="mb-4 w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-2xl border border-indigo-100 bg-white shadow-2xl shadow-indigo-900/20">
                     <div className="flex items-center justify-between bg-deep-indigo px-4 py-3 text-white">
@@ -191,9 +191,10 @@ const Chatbot = () => {
 
             <button
                 type="button"
-                className="ml-auto flex size-14 items-center justify-center rounded-full bg-deep-indigo text-white shadow-lg shadow-indigo-900/20 transition-all hover:bg-primary hover:shadow-xl"
+                className="ml-auto flex size-12 items-center justify-center rounded-full bg-primary ring-2 ring-white lg:size-14 text-white shadow-lg shadow-indigo-900/20 transition-all hover:bg-primary hover:shadow-xl"
                 onClick={() => setIsOpen((current) => !current)}
-                aria-label="Open chatbot"
+                aria-label={isOpen ? 'Close chatbot' : 'Open chatbot'}
+                aria-expanded={isOpen}
             >
                 <span className="material-symbols-outlined text-[28px]">{isOpen ? 'close' : 'chat'}</span>
             </button>

@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../seo/Seo';
+import PageHero from '../components/PageHero';
+import CtaBand from '../components/CtaBand';
 import { webPageSchema, breadcrumbSchema } from '../seo/schemas';
 import projectUthalDho from '../assets/project_uthal_dho.webp';
 
 
 // Auto-advancing photo slideshow for projects that have more than one picture.
-const ProjectSlider = ({ images, title, interval = 2500 }) => {
+const ProjectSlider = ({ images, title, interval = 5000 }) => {
     const [index, setIndex] = useState(0);
 
     useEffect(() => {
-        if (images.length < 2) return undefined;
+        if (images.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
         // Restarts after every change (including a dot click), and never stops on hover.
         const timer = setTimeout(() => setIndex((i) => (i + 1) % images.length), interval);
         return () => clearTimeout(timer);
@@ -38,8 +40,10 @@ const ProjectSlider = ({ images, title, interval = 2500 }) => {
                         type="button"
                         aria-label={`Show photo ${i + 1}`}
                         onClick={() => setIndex(i)}
-                        className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-white' : 'w-2 bg-white/60 hover:bg-white'}`}
-                    />
+                        className="flex size-6 items-center justify-center"
+                    >
+                        <span className={`h-2 rounded-full shadow ${i === index ? 'w-5 bg-white' : 'w-2 bg-white/70'}`} />
+                    </button>
                 ))}
             </div>
         </div>
@@ -422,62 +426,40 @@ const Projects = () => {
         : projects.filter(project => project.category === filter);
 
     return (
-        <div className="bg-background-light text-text-main font-display overflow-x-hidden selection:bg-secondary/30">
+        <div>
             <Seo
                 title="Solar, BESS & EV Projects in Pakistan | INDIGOST"
                 description="A 2.3MWp UNICEF solar + 2MWh BESS programme, 2MW PAF solar plant, industrial solar and three operational M-2 EV hubs, from Karachi to Islamabad."
                 path="/projects"
                 schema={[webPageSchema({ name: 'INDIGOST projects', description: 'Solar, BESS and EV charging projects in Pakistan', path: '/projects' }), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }]), { '@context': 'https://schema.org', '@type': 'ItemList', name: 'INDIGOST solar, BESS and EV charging projects in Pakistan', numberOfItems: projects.length, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, description: p.location + ' (' + p.date + ')' })) }]}
             />
-            <main className="flex flex-col w-full min-h-screen">
-                {/* Hero Section */}
-                <section className="relative w-full pt-0 pb-12 md:pt-0 md:pb-16 px-4 overflow-hidden bg-background-light">
-                    <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none"></div>
-                    <div className="absolute -top-20 -right-20 w-96 h-96 bg-secondary/10 rounded-full blur-3xl animate-pulse"></div>
-                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
-                    <div className="layout-content-container max-w-[1280px] mx-auto flex flex-col items-center">
-                        <div className="w-full relative rounded-2xl overflow-hidden min-h-[480px] flex flex-col items-center justify-center text-center p-8 md:p-16 gap-8 bg-cover bg-center shadow-2xl shadow-primary/20" data-alt="Futuristic solar panel array with glowing connections" style={{ backgroundImage: 'linear-gradient(rgba(30, 27, 75, 0.85) 0%, rgba(30, 27, 75, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuA_Sg7rZYwkAM2teEBjqKA3P_RsJA48BH724ZKKqtyVIdQP2HT7iLaQO5EMFSZ4nvvrmS91R1IWOJULykZVk0GY037tuHtYW3JmNONbSN9mOigjATGtz7FfP2tykbsv_AFcJsPrln6X_RKdsICV8aN1JLM36X35-1r09b_HgLK_9cS8SbxjVVShYMaa3cSXDOHseYQf66FmcD_rwjxgYg2C-xkIZUdMXtWnbZK90Lj9VjhrwbowtxDP3eGFNOV2NV0siovSoosa3rA=w800-rj-l72")' }}>
-                            <div className="flex flex-col gap-6 max-w-4xl z-10">
-                                <span className="text-secondary font-bold tracking-widest text-xs uppercase bg-deep-indigo/50 px-4 py-1.5 rounded-full w-fit mx-auto backdrop-blur-sm border border-secondary/30 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-                                    UNICEF-Funded Project
-                                </span>
-                                <h1 className="text-white text-3xl md:text-5xl font-bold leading-tight tracking-tight drop-shadow-lg">
-                                    Installation of a 2.3 MW PV Solar System Integrated with 2 MWh BESS
-                                </h1>
-                                <h2 className="text-indigo-100 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
-                                    Energy Storage System Across All Provinces of Pakistan
-                                </h2>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+            <div className="flex min-h-screen w-full flex-col">
+                <PageHero
+                    eyebrow="UNICEF-Funded Project"
+                    title="Installation of a 2.3 MW PV Solar System Integrated with 2 MWh BESS"
+                    text="Energy Storage System Across All Provinces of Pakistan"
+                    image="/images/projects/dera-allahyar-solar-array.webp"
+                />
 
-                {/* Filter Section */}
-                <section className="sticky top-[73px] z-40 bg-background-light/95 backdrop-blur-sm py-4 border-b border-indigo-200/50 shadow-sm">
-                    <div className="max-w-[1280px] mx-auto px-4 sm:px-10 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                {/* Filter Section (sits directly under the header) */}
+                <section className="sticky top-[72px] z-40 border-b border-line bg-white py-3 lg:top-20">
+                    <div role="group" aria-label="Filter projects" className="wrap flex gap-2 overflow-x-auto">
                         {['All Projects', 'EV Charging', 'Solar Systems', 'BESS Solutions'].map((category) => (
-                            <button
-                                key={category}
-                                onClick={() => setFilter(category)}
-                                className={`flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full px-6 transition-all transform hover:-translate-y-0.5 ${filter === category
-                                    ? 'bg-deep-indigo text-white shadow-lg shadow-primary/30'
-                                    : 'bg-white border border-indigo-100 text-text-main hover:border-secondary hover:text-secondary'
-                                    }`}
-                            >
-                                <span className="text-sm font-medium">{category}</span>
+                            <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)} className={`btn !min-h-[44px] shrink-0 !px-4 !py-2 ${filter === category ? 'btn-primary' : 'btn-outline'}`}>
+                                {category}
                             </button>
                         ))}
                     </div>
                 </section>
 
                 {/* Projects Grid */}
-                <section className="py-16 px-4 md:px-10 bg-white min-h-[600px]">
-                    <div className="max-w-[1280px] mx-auto">
-                        <div className="grid grid-cols-1 gap-12">
+                <section className="section min-h-[600px]">
+                    <div className="wrap">
+                        <div className="grid grid-cols-1 gap-8">
                             {filteredProjects.map((project) => (
-                                <div key={project.id} className="cv-card flex flex-col md:flex-row gap-8 bg-background-light rounded-2xl overflow-hidden border border-indigo-100 hover:shadow-xl transition-all duration-300 group">
+                                <div key={project.id} className="cv-card group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card md:flex-row">
                                     {/* Image Section */}
-                                    <div className="w-full md:w-2/5 relative overflow-hidden min-h-[300px]">
+                                    <div className="relative min-h-[260px] w-full overflow-hidden bg-indigo-50 md:w-2/5">
                                         {project.images ? (
                                             <ProjectSlider images={project.images} title={project.title} />
                                         ) : (
@@ -488,7 +470,7 @@ const Projects = () => {
                                                 height="600"
                                                 loading="lazy"
                                                 decoding="async"
-                                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                                className="absolute inset-0 h-full w-full object-cover"
                                             />
                                         )}
                                         <div className="absolute top-4 left-4">
@@ -499,28 +481,28 @@ const Projects = () => {
                                     </div>
 
                                     {/* Content Section */}
-                                    <div className="w-full md:w-3/5 p-8 flex flex-col justify-center gap-6">
+                                    <div className="flex w-full flex-col justify-center gap-5 p-6 md:w-3/5 lg:p-8">
                                         <div className="flex flex-col gap-2">
-                                            <div className="flex items-center gap-2 text-primary font-bold text-sm tracking-wider uppercase">
+                                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-wider text-primary">
                                                 <span className="material-symbols-outlined text-lg text-secondary">location_on</span>
                                                 <span>{project.location}</span>
                                                 <span className="w-1.5 h-1.5 bg-secondary rounded-full mx-2"></span>
                                                 <span>{project.date}</span>
                                             </div>
-                                            <h2 className="text-2xl md:text-3xl font-bold text-deep-indigo group-hover:text-primary transition-colors">
+                                            <h2 className="text-xl font-bold leading-snug lg:text-2xl">
                                                 {project.title}
                                             </h2>
                                         </div>
 
-                                        <p className="text-gray-800 leading-relaxed text-sm md:text-base">
+                                        <p className="text-sm leading-relaxed">
                                             {project.description}
                                         </p>
 
-                                        <div className="grid grid-cols-3 gap-4 border-t border-indigo-200/50 pt-6 mt-2">
+                                        <div className="grid grid-cols-3 gap-3 border-t border-line pt-5">
                                             {project.specs.map((spec, index) => (
                                                 <div key={index} className="flex flex-col gap-1">
-                                                    <span className="material-symbols-outlined text-secondary text-2xl mb-1">{spec.icon}</span>
-                                                    <span className="text-deep-indigo font-bold text-lg">{spec.value}</span>
+                                                    <span className="material-symbols-outlined mb-1 text-secondary">{spec.icon}</span>
+                                                    <span className="text-sm font-bold text-navy sm:text-base">{spec.value}</span>
                                                     <span className="text-text-muted text-xs uppercase tracking-wide">{spec.label}</span>
                                                 </div>
                                             ))}
@@ -541,23 +523,10 @@ const Projects = () => {
                 </section>
 
                 {/* Call to Action */}
-                <section className="py-20 px-4 bg-primary text-white relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary opacity-90"></div>
-                    <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-                    <div className="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center gap-8">
-                        <h2 className="text-3xl md:text-5xl font-bold">Ready to modernize Pakistan's infrastructure?</h2>
-                        <p className="text-indigo-50 text-lg md:text-xl max-w-2xl">
-                            Join the energy revolution. From initial consultation to 3D planning and final installation, INDIGOST is your partner in sustainable power.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
-                            <Link to="/contact" className="bg-white text-primary px-8 py-4 rounded-lg font-bold hover:bg-deep-indigo hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1">
-                                Start Your Project
-                            </Link>
-
-                        </div>
-                    </div>
-                </section>
-            </main>
+                <CtaBand title="Ready to modernize Pakistan's infrastructure?" text="Join the energy revolution. From initial consultation to 3D planning and final installation, INDIGOST is your partner in sustainable power.">
+                    <Link to="/contact" className="btn btn-accent">Start Your Project</Link>
+                </CtaBand>
+            </div>
         </div>
     );
 };
