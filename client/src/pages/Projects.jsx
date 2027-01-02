@@ -262,7 +262,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Jinko 585W", label: "Modules" },
                 { icon: "calendar_month", value: "5 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg=w800-rj-l72"
+            image: '/images/projects/ahbab-oil-lodhran-rooftop-solar.webp',
         },
         {
             id: 14,
@@ -276,7 +276,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Jinko 585W", label: "Modules" },
                 { icon: "factory", value: "Textile", label: "Sector" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBOhBu-R2EEGPUXda-fEwQYgj9lY3Ga_OzaBkEGWba_BTTY6rnhhMGSiwvWZw8T9l2piJi11q3h-b-BabuKx6MUr1KoJadJmUHOKs6_0ljpKSwikvA69TGf1_WSWxuK84Lx6do8gti9WUThUViWxtX-0WfWbeo3YVsjZCH-m100WGPvuR5IioS4WwsTA-UPip3UxzKwsFX_fhLeqVikKC6qZEz_rPXnolebwAz7TzcBaeQBz44q0N2sy2oyXj6vYu029jnOZueIWOY=w800-rj-l72"
+            image: '/images/projects/naveena-denim-lahore-rooftop-solar.webp',
         },
         {
             id: 15,
@@ -304,7 +304,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Canadian", label: "Modules" },
                 { icon: "local_hospital", value: "Hospital", label: "Sector" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhjCnjS275j3VLTaRIfxqRNzHqQd0KXXJiSOLNgr0EIAiX-_0un7zjTgF_XPhETXfpeRmtGXbQvrARZ0mCWwTpisLAjPibVoW8MrwbLv_7xJo7JdUx8JEZC-RHHd2CKTpkepnq4-k8Rt9qBaQ082M_gFqsaUBfB90XLKEi3EPCk06oekBNtdi9YVS9JCiSAbV_4acU7lM4r8F3MkEHflYXqADUCHy6HtFJhXP3JznumQqpL2o-cicQp11nydbUeEOtXunuxx6ytfI=w800-rj-l72"
+            image: '/images/projects/children-hospital-multan-rooftop-solar.webp',
         },
         {
             id: 17,
@@ -318,7 +318,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Canadian", label: "Modules" },
                 { icon: "calendar_month", value: "9 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAmQt925Q6NA6yzTYr6OT32TiOCj3k1TxsUR8S0DdC3Ai33RCCdBm08IPhils3QQbpe3NImng5unb43fBf4SO-asVdH61vkipTVKzoyMCK7t-vmq-fcCztJlafoMaRQO3AmEhYJHixqxRWZElxunnv7VMR5kgOap6Nsw-wWetlP3w-eIDlDFtDp9xsdyILEdgXLdGawG4CufO54y_bbxyrwf2VO9bbcVMRFd5Leg_uzYkQ-JNkRnP7g2BHB1FqPePhGvLsOmxo3YAw=w800-rj-l72"
+            image: '/images/projects/tando-muhammad-khan-dhq-rooftop-solar.webp',
         },
         {
             id: 18,
@@ -346,7 +346,7 @@ const Projects = () => {
                 { icon: "grid_view", value: "Canadian", label: "Modules" },
                 { icon: "calendar_month", value: "4 Months", label: "Timeline" }
             ],
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCYo2v3plqSh0j2YMxsZNtO8CBmok2zAiEiD-W4txXCjiKBGUb-lMKEkiOQQm9OBayfn7hgUdLCgLyUouoVUiJWCXnJK2gkk_YXtTZHspYk4TBLT-2M5LW3IwipSdU3kZDvD1PIr3ULPNSg7He8FJISdZ7xbKXWBYedCKN9esaz513zt3byM15Fd1AGFNSSmFJ4s2AsCJjhkSCHk823AlvulYQKBK9eZvhU33nN-oYU4usXGo7f-3rBs-0RDHQW1IKXuTAXG6t8pyg=w800-rj-l72"
+            image: '/images/projects/yasrab-cotton-mills-rajanpur-rooftop-solar.webp',
         },
         {
             id: 20,
